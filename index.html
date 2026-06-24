@@ -1,0 +1,3203 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chroma Echo</title><style>:root{--cell-size:min(10vw,52px);--bg:#f6f5f2;--panel:#ffffff;--panel-border:#d9d6ce;--text:#202124;--muted:#6f6b63;--wall:#2f3437;--floor:#ebe7dd;--mute:#8dd3c7;--active:#1f6feb;--player-core:#e5484d;--player-highlight:#f8fafc;--shadow:0 20px 60px rgba(32,33,36,0.18)}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit}.app{min-height:100vh}[hidden]{display:none !important}.screen{display:grid;min-height:100vh;place-items:center;padding:24px}.screen-inner{display:grid;gap:20px;width:min(420px,100%)}.screen-inner.wide{width:min(920px,calc(100vw - 48px))}.screen-inner.narrow{width:min(460px,100%)}.screen h1{margin:0;font-size:56px;line-height:0.95;text-align:center}.screen-header{display:flex;align-items:center;justify-content:space-between;gap:16px}.screen-header h1{font-size:32px;text-align:left}.keyboard-menu{display:grid;gap:10px}.keyboard-menu-item,.save-action{min-height:42px;border:1px solid var(--panel-border);border-radius:6px;background:#faf9f6;padding:10px 12px}.keyboard-menu-item.selected,.save-action.selected{border-color:var(--active);background:#eef5ff}.keyboard-menu-item.primary.selected{border-color:#202124;background:#202124;color:#fff}.keyboard-menu-item.active{color:#16833a}.start-screen .keyboard-menu-item{display:grid;place-items:center;text-align:center}.menu-section-label{color:var(--muted);font-size:14px}.mode-dev{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:20px;padding:20px}.mode-player{display:block;height:100vh;overflow:hidden;padding:0}.mode-player .sidebar{display:none}.sidebar,.play-area{background:var(--panel)}.mode-dev .sidebar,.mode-dev .play-area{border:1px solid var(--panel-border);border-radius:8px}.sidebar{overflow:auto;padding:16px}.mode-player .sidebar{position:fixed;inset:0 auto 0 0;z-index:10;width:min(380px,calc(100vw - 28px));border-right:1px solid var(--panel-border);box-shadow:var(--shadow);transform:translateX(-105%);transition:transform 160ms ease}.mode-player.menu-open .sidebar{transform:translateX(0)}.mode-player.menu-open::before{position:fixed;inset:0;z-index:9;background:rgba(32,33,36,0.28);content:""}.brand{margin-bottom:18px}.brand-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.brand h1{margin:0 0 4px;font-size:24px}.brand p{margin:0;color:var(--muted);font-size:14px}.chapter{border-top:1px solid var(--panel-border);padding:14px 0}.chapter h2{margin:0;font-size:16px}.chapter-toggle{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;width:100%;border:0;background:transparent;color:inherit;cursor:pointer;padding:2px 0 4px;text-align:left}.chapter-toggle:hover .chapter-title,.active-chapter .chapter-toggle{color:var(--active)}.chapter-toggle-indicator{display:grid;width:16px;height:16px;place-items:center;border:1px solid var(--panel-border);border-radius:3px;color:var(--muted);font-size:12px;line-height:1}.chapter-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chapter-meta{margin:0 0 10px;color:var(--muted);font-size:12px}.chapter.collapsed .chapter-meta{margin-bottom:0}.level-list{display:grid;gap:8px}.level-button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:44px;border:1px solid var(--panel-border);border-radius:6px;background:#faf9f6;color:var(--text);cursor:pointer;padding:8px;text-align:left}.level-button:hover:not(:disabled),.level-button.active{border-color:var(--active)}.level-button.active{background:#eef5ff}.level-button:disabled{cursor:not-allowed;opacity:0.45}.level-id,.level-type,.level-check{color:var(--muted);font-size:12px}.level-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.level-check{grid-column:2 / 4;color:#16833a}.play-area{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;min-width:0;min-height:100vh;padding:18px}.mode-dev .play-area{min-height:calc(100vh - 40px)}.mode-player .play-area{border:0;border-radius:0;display:grid;grid-template-columns:minmax(128px,1fr) max-content minmax(128px,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;min-height:0;overflow:hidden}.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.mode-player .topbar{grid-column:2;grid-row:1;align-items:center;justify-self:center;max-width:100%;text-align:center}.title-group{min-width:0}.topbar h2{margin:0 0 4px;overflow:hidden;font-size:24px;text-overflow:ellipsis;white-space:nowrap}.meta{margin:0;color:var(--muted);font-size:14px}.stats{display:flex;gap:12px;color:var(--muted)}.board-wrap{display:grid;align-content:center;justify-content:center;min-height:320px;overflow:auto}.mode-player .board-wrap{grid-column:2;grid-row:2;align-content:center;justify-content:center;min-height:0;overflow:visible}.board{display:grid;gap:4px;padding:10px;background:#d8d4c9;border:1px solid #c5bfb1;border-radius:8px}.nav-board{gap:6px;padding:12px}.cell{position:relative;display:grid;place-items:center;width:var(--cell-size);aspect-ratio:1;border-radius:6px;color:var(--text);font-weight:750;line-height:1;user-select:none}.floor{background:var(--floor)}.nav-cell{color:var(--muted);font-size:15px}.nav-entry{display:grid;place-items:center;border:2px solid rgba(32,33,36,0.24);color:var(--text);font-weight:850;overflow:hidden}.nav-label{position:relative;z-index:2}.nav-badge{position:absolute;top:3px;right:3px;z-index:4;border-radius:3px;background:rgba(32,33,36,0.72);color:#fff;font-size:9px;font-weight:850;line-height:1;padding:2px 3px}.nav-entry.nav-open{background:#f8f6ef;border-color:rgba(32,33,36,0.55)}.nav-entry.nav-required.nav-open{background:#f2c94c}.nav-entry.nav-standard.nav-open{background:#f8f6ef}.nav-entry.nav-challenge.nav-open{background:#f02d3a;border-color:#9f0712;color:#fff}.nav-entry.nav-next-chapter.nav-open,.nav-entry.nav-chapter.nav-open{background:#d8ecff;border-color:#2f80ed;color:#0f4f99}.nav-entry.nav-finale.nav-open,.nav-entry.nav-finale.nav-locked{background:linear-gradient(135deg,#f7d56b 0%,#f2b84b 52%,#d98a24 100%);border-color:#9f6b12;color:#5d3800}.nav-entry.nav-finale::before{position:absolute;z-index:2;width:48%;aspect-ratio:1;background:#fff6c7;clip-path:polygon( 50% 0%,61% 35%,98% 35%,68% 57%,79% 92%,50% 70%,21% 92%,32% 57%,2% 35%,39% 35% );content:"";filter:drop-shadow(0 2px 2px rgba(93,56,0,0.28))}.nav-entry.nav-finale .nav-label{display:none}.nav-entry.nav-locked{background:#54585c;border-color:#3f4347;color:rgba(255,255,255,0.42)}.nav-entry.nav-chapter.nav-locked:not(.nav-missing),.nav-entry.nav-next-chapter.nav-locked:not(.nav-missing),.nav-entry.nav-finale.nav-locked:not(.nav-missing){background:#d8ecff;border-color:rgba(32,33,36,0.45);color:rgba(255,255,255,0.82)}.nav-entry.nav-finale.nav-locked:not(.nav-missing){background:linear-gradient(135deg,#f7d56b 0%,#f2b84b 52%,#d98a24 100%);border-color:#9f6b12}.nav-entry.nav-chapter.nav-locked:not(.nav-missing)::after,.nav-entry.nav-next-chapter.nav-locked:not(.nav-missing)::after,.nav-entry.nav-finale.nav-locked:not(.nav-missing)::after{position:absolute;inset:0;z-index:1;background:rgba(32,33,36,0.52);content:"";pointer-events:none}.nav-entry.nav-missing{background:#3d4044;border-color:#33363a;color:rgba(255,255,255,0.28)}.nav-entry.nav-complete::before{position:absolute;top:4px;right:8px;z-index:4;width:4px;height:7px;border-right:2px solid #16833a;border-bottom:2px solid #16833a;content:"";transform:rotate(42deg)}.wall{background:var(--wall);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08)}.mechanism-floor{--floor-mark-empty:rgba(32,33,36,0.22);--floor-mark-occupied:rgba(255,255,255,0.82);--floor-mark:var(--floor-mark-empty);background:var(--floor)}.mechanism-floor.mechanism-occupied{--floor-mark:var(--floor-mark-occupied)}.mechanism-floor::after{position:absolute;inset:0;z-index:4;content:"";pointer-events:none}.goal::after{background:radial-gradient( circle at center,var(--floor-mark) 0 27%,transparent 28% )}.mute::after{background:linear-gradient( to right,transparent 0 34%,var(--floor-mark) 34% 43%,transparent 43% 57%,var(--floor-mark) 57% 66%,transparent 66% 100% );clip-path:inset(28% 0 28% 0)}.swap::after{background:var(--floor-mark);clip-path:inset(28% 28% 28% 28%);mask:linear-gradient( 45deg,transparent 0 45%,#000 45% 55%,transparent 55% 100% ),linear-gradient( -45deg,transparent 0 45%,#000 45% 55%,transparent 55% 100% );mask-composite:add;-webkit-mask:linear-gradient( 45deg,transparent 0 45%,#000 45% 55%,transparent 55% 100% ),linear-gradient( -45deg,transparent 0 45%,#000 45% 55%,transparent 55% 100% );-webkit-mask-composite:source-over}.portal::after{background:radial-gradient( circle at center,transparent 0 21%,var(--floor-mark) 22% 33%,transparent 34% )}.box{color:transparent}.box-token,.player-token{position:absolute;z-index:2;pointer-events:none}.box-token{inset:0;border-radius:6px;background:var(--box-color)}.box-token.box-slide-animation{z-index:3;animation:box-slide 140ms cubic-bezier(0.18,0.74,0.24,1) both;will-change:transform}.box-token.box-portal-slide-animation{animation:box-portal-slide 260ms cubic-bezier(0.18,0.74,0.24,1) both}@keyframes box-slide{from{transform:translate(var(--slide-from-x),var(--slide-from-y))}to{transform:translate(0,0)}}@keyframes box-portal-slide{0%{opacity:1;transform:translate(var(--slide-from-x),var(--slide-from-y))}42%{opacity:1;transform:translate(var(--slide-portal-entry-x),var(--slide-portal-entry-y))}43%{opacity:0;transform:translate(var(--slide-portal-entry-x),var(--slide-portal-entry-y))}44%{opacity:0;transform:translate(var(--slide-portal-exit-x),var(--slide-portal-exit-y))}52%{opacity:1;transform:translate(var(--slide-portal-exit-x),var(--slide-portal-exit-y))}100%{opacity:1;transform:translate(0,0)}}.inertia-box .box-token{box-shadow:inset 0 0 0 2.5px rgba(255,255,255,0.86)}.heavy-box .box-token{box-shadow:inset 0 0 0 2.5px var(--wall)}@media (prefers-reduced-motion:reduce){.box-token.box-slide-animation{animation:none}.box-token.box-portal-slide-animation{animation:none}}.player{color:transparent}.player-token{inset:0;z-index:3;border-radius:6px;background:var(--player-core)}.player-token::before,.player-token::after{position:absolute;top:28%;width:15%;aspect-ratio:1;border-radius:999px;background:var(--player-highlight);content:""}.player-token::before{left:27%}.player-token::after{right:27%}.status-row{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--panel-border);padding-top:14px}.mode-player .status-row{justify-content:center}.status{margin:0;color:var(--muted)}.button-row,.dpad{display:flex;flex-wrap:wrap;gap:8px}.button-row button,.dpad button,.menu-button,.close-button{min-height:36px;border:1px solid var(--panel-border);border-radius:6px;background:#faf9f6;cursor:pointer;padding:0 12px}.button-row button:hover:not(:disabled),.dpad button:hover,.menu-button:hover,.close-button:hover{border-color:var(--active)}.button-row button:disabled{cursor:not-allowed;opacity:0.5}.controls{display:grid;gap:10px}.mode-player .controls{display:contents}.mode-player .status-row{display:none}.mode-player .dev-controls{display:none}.key-hints{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:92px;font-size:14px}.mode-player .key-hints{display:contents}.mode-player .action-hints{grid-column:1;grid-row:2;align-self:end;justify-self:start}.mode-player .move-hints{grid-column:3;grid-row:2;align-self:end;justify-self:end}.mode-player .screen-key-hints{position:fixed;right:18px;bottom:18px;left:18px;z-index:5;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}.screen-key-hints[hidden]{display:none !important}.action-hints{display:grid;gap:7px}.key-hint-row{display:flex;align-items:center;gap:8px}.keycap-group{display:inline-flex;gap:4px}.keycap{display:inline-grid;place-items:center;min-width:30px;min-height:28px;border:2px solid #5f6468;border-radius:5px;background:transparent;color:#2f3437;font-size:13px;font-weight:750;line-height:1;padding:0 6px}.key-label{color:var(--muted)}.move-hints{display:grid;justify-items:end}.arrow-key-grid{display:grid;grid-template-columns:repeat(3,34px);gap:4px}.arrow-key-grid .keycap{min-width:34px;min-height:30px;padding:0}.arrow-key-spacer{min-width:34px;min-height:30px}.save-list{display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);gap:10px 12px}.save-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:54px;border:1px solid var(--panel-border);border-radius:6px;background:#faf9f6;padding:8px 10px}.save-row.active{background:#eef5ff}.save-row.selected{border-color:var(--active)}.save-row:not(.selected){grid-template-columns:minmax(0,1fr)}.save-row:not(.selected) .save-actions{display:none}.save-summary{display:grid;gap:3px;min-width:0}.save-summary strong,.save-summary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.save-summary span{color:var(--muted);font-size:13px}.save-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.save-action{min-height:28px;padding:5px 8px;font-size:13px}.complete-dialog{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(32,33,36,0.34);padding:20px}.complete-dialog[hidden]{display:none}.complete-panel{width:min(420px,100%);border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);box-shadow:var(--shadow);padding:22px;text-align:center}.complete-panel h2{margin:0 0 16px;font-size:24px}.finale-overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at center,rgba(255,246,199,0.34),transparent 32%),rgba(32,33,36,0.36);pointer-events:none;animation:finale-fade 2600ms ease both}.finale-burst{position:relative;width:min(66vw,420px);aspect-ratio:1}.finale-star{position:absolute;top:50%;left:50%;width:24%;aspect-ratio:1;background:#f2c94c;clip-path:polygon( 50% 0%,61% 35%,98% 35%,68% 57%,79% 92%,50% 70%,21% 92%,32% 57%,2% 35%,39% 35% );filter:drop-shadow(0 10px 18px rgba(93,56,0,0.36));transform:translate(-50%,-50%) scale(0.2);animation:finale-star-pop 900ms cubic-bezier(0.2,0.9,0.2,1.15) 180ms both}.finale-spark{position:absolute;top:50%;left:50%;width:10px;aspect-ratio:1;border-radius:999px;background:var(--spark-color);box-shadow:0 0 18px var(--spark-color);opacity:0;transform:translate(-50%,-50%) scale(0.2);animation:finale-spark 1050ms ease-out var(--spark-delay) both}.finale-title{position:absolute;bottom:18%;left:50%;width:min(88vw,760px);color:#fff6c7;font-size:clamp(28px,6vw,54px);font-weight:900;line-height:1;text-align:center;text-shadow:0 4px 18px rgba(32,33,36,0.42);transform:translateX(-50%);animation:finale-title-rise 900ms ease 700ms both}@keyframes finale-star-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(0.2) rotate(-18deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0deg)}}@keyframes finale-spark{0%{opacity:0;transform:translate(-50%,-50%) scale(0.2)}18%{opacity:1}100%{opacity:0;transform:translate( calc(-50% + var(--spark-x)),calc(-50% + var(--spark-y)) ) scale(0.9)}}@keyframes finale-title-rise{0%{opacity:0;transform:translate(-50%,18px)}100%{opacity:1;transform:translate(-50%,0)}}@keyframes finale-fade{0%,84%{opacity:1}100%{opacity:0}}.mode-dev .player-only,.mode-player .dev-only{display:none !important}@media (max-width:860px){:root{--cell-size:min(10.5vw,44px)}.screen h1{font-size:40px}.screen-inner.wide{width:min(460px,calc(100vw - 32px))}.save-screen .screen-inner{gap:10px}.save-list{grid-auto-flow:row;grid-template-columns:1fr;grid-template-rows:none;gap:6px}.save-row{min-height:42px;padding:6px 8px}.save-row:not(.selected) .save-summary span{display:none}.save-action{min-height:26px;padding:4px 6px;font-size:12px}.mode-dev{grid-template-columns:1fr;padding:12px}.topbar,.status-row{align-items:stretch;flex-direction:column}.mode-player .topbar{align-items:stretch}}</style></head><body><main id="app" class="app"><section id="start-screen" class="screen start-screen player-only" aria-label="Start"><div class="screen-inner"><h1 id="start-title">Chroma Echo</h1><div id="start-options" class="keyboard-menu"></div></div></section><section id="save-screen" class="screen save-screen player-only" aria-label="Saves" hidden><div class="screen-inner wide"><div class="screen-header"><h1 id="save-title">Saves</h1></div><div id="save-list" class="save-list"></div></div></section><section id="settings-screen" class="screen settings-screen player-only" aria-label="Settings" hidden><div class="screen-inner narrow"><div class="screen-header"><h1 id="settings-title">Settings</h1></div><div id="settings-options" class="keyboard-menu"></div></div></section><div id="screen-key-hints" class="key-hints screen-key-hints player-only" hidden><div id="screen-action-hints" class="action-hints"></div><div id="screen-move-hints" class="move-hints"></div></div><aside class="sidebar" aria-label="Levels"><div class="brand"><div class="brand-row"><div><h1>Chroma Echo</h1><p>Echo box grid puzzles</p></div><button id="close-menu" class="close-button player-only" type="button">Close</button></div></div><div id="chapter-list"></div><div class="chapter"><button id="reset-progress" type="button" class="level-button">Reset Progress</button></div></aside><section class="play-area" aria-label="Game area"><header class="topbar"><div class="title-group"><h2 id="level-title"></h2><p id="level-meta" class="meta"></p></div><div class="stats dev-only" aria-label="Stats"><span>Moves: <strong id="moves">0</strong></span><span>Pushes: <strong id="pushes">0</strong></span></div></header><div class="board-wrap"><div id="board" class="board" aria-label="Puzzle grid"></div></div><div class="controls" aria-label="Controls"><div class="status-row"><p id="status" class="status dev-only"></p><div class="button-row dev-controls"><button id="previous" class="dev-only" type="button">Previous</button><button id="next" class="dev-only" type="button">Next</button><button id="undo" type="button">Undo</button><button id="restart" type="button">Restart</button></div></div><div class="dpad dev-controls" aria-label="Movement controls"><button type="button" data-move="up">Up</button><button type="button" data-move="left">Left</button><button type="button" data-move="down">Down</button><button type="button" data-move="right">Right</button></div><div class="key-hints player-only"><div id="action-hints" class="action-hints"></div><div id="move-hints" class="move-hints"></div></div></div></section><div id="complete-dialog" class="complete-dialog" hidden><div class="complete-panel"><h2>Level Complete</h2><div class="button-row"><button id="complete-next" type="button">Next</button><button id="complete-replay" type="button">Replay</button><button id="complete-levels" type="button">Levels</button></div></div></div></main><script>"use strict";const campaign={"id":"chroma-echo","title":"Chroma Echo","version":1,"legend":{"#":"wall"," ":"floor","P":"player start",".":"goal","M":"mute floor","B1":"normal echo box group 1","B2":"normal echo box group 2","H1":"heavy echo box group 1","I1":"inertia echo box group 1","X1":"swap floor group 1","O1":"portal floor group 1"},"chapters":[{"id":"echo-basics","title":"Echo Basics","titleZh":"基础回声","order":1,"unlock":{"standardCompletionsForNextChapter":3},"levels":[{"id":"1-01","title":"First Echo","titleZh":"初次回声","type":"required","humanSubjectiveRating":1,"mechanics":{"echoGroups":1,"normalBoxes":2},"solution":"RRRR","teaches":["Pushing one colored box sends the same move command to every box of that group.","Each echo box checks its own path independently."],"map":[["#","#","#","#","#","#","#","#"],["#","P"," ","B1"," "," ",".","#"],["#"," "," "," ","#"," "," ","#"],["#"," "," ","B1"," "," ",".","#"],["#","#","#","#","#","#","#","#"]]},{"id":"1-02","title":"Pinned Echo","titleZh":"受阻回声","type":"required","humanSubjectiveRating":1,"mechanics":{"echoGroups":1,"normalBoxes":2},"solution":"RRRR","teaches":["A blocked echo box stays in place while other boxes of the same group can still move.","Walls can be used to change the relative positions of same-group boxes."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P"," ","B1"," "," ","."," ","#"],["#"," "," "," "," "," "," "," ","#"],["#"," "," ","B1",".","#"," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"1-03","title":"Side Pocket","titleZh":"侧袋","type":"standard","humanSubjectiveRating":3,"mechanics":{"echoGroups":1,"normalBoxes":2},"solution":"RDDURURRDDLULURDRURULL","teaches":["The first useful push is not always toward a goal.","A wall pocket can help split the paths of same-group boxes."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," "," ","."," "," "," ","#"],["#"," ","P"," ","B1"," "," "," ","#"],["#"," "," "," "," "," "," "," ","#"],["#"," "," ","B1","#","."," "," ","#"],["#"," "," "," "," "," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"1-04","title":"Threefold Drift","titleZh":"三重漂移","type":"standard","humanSubjectiveRating":4,"mechanics":{"echoGroups":1,"normalBoxes":3},"solution":"RDRUDLULDUURDDLLDDRRUULURDRU","teaches":["Three same-group boxes create more tension between progress and cleanup.","A pocket can help stagger the group before the final alignment."],"map":[["#","#","#","#","#","#","#","#","#","#"],["#"," "," "," ","."," "," "," "," ","#"],["#"," ","P"," ","B1"," "," "," ",".","#"],["#"," "," "," "," "," "," "," "," ","#"],["#"," "," ","B1","#","."," "," "," ","#"],["#"," "," "," "," ","B1"," "," "," ","#"],["#","#","#","#","#","#","#","#","#","#"]]},{"id":"1-05","title":"Split Pair","titleZh":"分裂双箱","type":"standard","humanSubjectiveRating":4,"mechanics":{"echoGroups":1,"normalBoxes":2},"solution":"UULULDDLRDRDLUULLDDLUUUDDDRRR","teaches":["Adjacent same-group boxes can behave like a coupled pair at first.","Separate blockers can stagger the pair before the final placement."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," ","."," "," "," "," ","#"],["#"," ","#","B1","B1"," "," "," ","#"],["#"," "," "," "," ","#"," "," ","#"],["#"," "," ","#"," "," ","P"," ","#"],["#"," "," "," "," ","."," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"1-06","title":"Partition Relay","titleZh":"隔墙接力","type":"standard","humanSubjectiveRating":4,"mechanics":{"echoGroups":1,"normalBoxes":2},"solution":"UULURURDDRDLDLURUULLDRDRU","teaches":["Interior walls can divide same-group boxes into separate operating zones.","A useful push can set up progress on one side while the other box waits behind a partition."],"map":[["#","#","#","#","#","#","#","#","#","#"],["#","#"," ","#"," "," "," "," "," ","#"],["#","#","#"," ","#"," "," ","."," ","#"],["#"," ","B1","#","#"," "," "," "," ","#"],["#","#","."," "," ","#","B1"," "," ","#"],["#"," "," "," ","#"," ","P"," "," ","#"],["#","#","#","#","#","#","#","#","#","#"]]},{"id":"1-07","title":"Stair Echo","titleZh":"阶梯回声","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":3},"solution":"ULULLLUURDDDLLDRRRRRLUUURRRD","teaches":["A staggered wall pattern can make three same-group boxes progress at different speeds.","Use the staircase shape to break alignment before moving the group toward the right side."],"map":[["#","#","#","#","#","#","#","#","#","#"],["#","#"," "," ","B1"," "," "," ","#","#"],["#","#"," ","B1"," ","."," "," "," ","#"],["#"," "," "," "," "," ","#","#"," ","#"],["#"," ","B1"," ","#"," "," "," ",".","#"],["#"," "," "," "," "," ","P","."," ","#"],["#","#","#","#","#","#","#","#","#","#"]]},{"id":"1-08","title":"Triangular Hold","titleZh":"三角牵制","type":"standard","humanSubjectiveRating":4,"mechanics":{"echoGroups":1,"normalBoxes":3},"solution":"RDLULLLLUULLDRRRDRUDDLDLUULURR","teaches":["Three separated boxes can form a wide triangle of linked movement.","The upper goals require setting up one side while keeping the opposite side from drifting too far."],"map":[["#","#","#","#","#","#","#","#","#","#"],["#"," ","B1"," ","#"," "," ",".","#","#"],["#"," "," "," "," ","."," "," ",".","#"],["#","#"," "," "," "," "," ","P"," ","#"],["#","B1"," "," "," "," ","#"," ","B1","#"],["#"," "," "," "," "," "," "," "," ","#"],["#","#","#","#","#","#","#","#","#","#"]]},{"id":"1-C1","title":"Crosscurrent","titleZh":"逆流交错","type":"challenge","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":3},"solution":"RDRUDLLDLURRRRRRURDUULLLDDDULULLDDRUURDRRRDRU","teaches":["Three same-group boxes can make every useful push disturb another useful position.","Use wall pockets to repeatedly break and restore the group's alignment."],"map":[["#","#","#","#","#","#","#","#","#","#"],["#"," "," "," ","."," "," "," "," ","#"],["#"," ","P"," ","B1"," "," "," ",".","#"],["#"," "," "," "," "," "," "," "," ","#"],["#"," "," ","B1","#","."," "," "," ","#"],["#"," "," ","#"," ","B1"," "," "," ","#"],["#","#","#","#","#","#","#","#","#","#"]]}]},{"id":"muted-echoes","title":"Muted Echoes","titleZh":"静音回声","order":2,"unlock":{"standardCompletionsForNextChapter":3},"levels":[{"id":"2-01","title":"Release","titleZh":"释放","type":"required","humanSubjectiveRating":1,"mechanics":{"echoGroups":1,"normalBoxes":2,"muteTiles":1},"solution":"RRRRR","teaches":["A box on mute floor does not respond to echo movement.","A muted box can still be pushed directly off the mute floor."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P","B1"," ","M"," "," ",".","#"],["#","#","#","#","#","#","#","#","#"],["#"," "," ","B1"," "," "," "," ","#"],["#"," "," "," "," "," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"2-02","title":"Parking","titleZh":"停放","type":"required","humanSubjectiveRating":2,"mechanics":{"echoGroups":1,"normalBoxes":2,"muteTiles":1},"solution":"DRDRRRLLUURR","teaches":["Mute floor can temporarily park one box while another same-group box keeps moving.","A box released from mute floor can rejoin the echo group on later pushes."],"map":[["#","#","#","#","#","#","#","#","#","#"],["#","P"," ","B1","M"," ","."," "," ","#"],["#"," "," "," ","#"," "," "," "," ","#"],["#"," "," ","B1"," "," "," ","."," ","#"],["#","#","#","#","#","#","#","#","#","#"]]},{"id":"2-03","title":"Turnout","titleZh":"岔道","type":"required","humanSubjectiveRating":2,"mechanics":{"echoGroups":1,"normalBoxes":2,"muteTiles":1},"solution":"RRRRURDLLLUURRR","teaches":["A muted box can hold its lane while another same-group box turns a corner.","Release the muted box after the active box has reached its new lane."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," ","B1","M"," "," ",".","#"],["#"," "," "," ","#"," "," "," ","#"],["#","P"," ","B1"," "," "," ","#","#"],["#","#","#","#","#","#"," ",".","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"2-04","title":"Lift Shaft","titleZh":"升降井","type":"standard","humanSubjectiveRating":4,"mechanics":{"echoGroups":1,"normalBoxes":2,"muteTiles":1},"solution":"RRURULUUUDDDDLLURDRURUULUURRLLDDRDDLU","teaches":["Drive a box through a vertical mute bottleneck before aligning the rest of the group.","Use the muted box in the shaft to hold the center while the other box climbs to the upper lane."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," "," "," "," "," ",".","#"],["#","#","#","#"," ","#","#","#","#"],["#"," "," "," ","."," "," "," ","#"],["#","#","#","#","M"," ","#","#","#"],["#"," "," "," ","B1"," "," "," ","#"],["#"," "," "," ","B1"," "," "," ","#"],["#"," ","P"," "," "," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"2-05","title":"Inner Loop","titleZh":"内环","type":"standard","humanSubjectiveRating":4,"mechanics":{"echoGroups":1,"normalBoxes":2,"muteTiles":1},"solution":"RRRRRLUULLLRDDLLUUUDRRRRR","teaches":["Use the center mute floor to separate movement around the inner loop.","One box has to be held near the loop while the other travels around the outside lane."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," ","."," "," "," "," ","#"],["#"," ","#","#"," ","#","#"," ","#"],["#"," "," ","B1","M"," "," ",".","#"],["#"," ","#"," ","#"," ","#"," ","#"],["#","P"," ","B1"," "," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"2-06","title":"Side Yard","titleZh":"侧庭","type":"standard","humanSubjectiveRating":5,"mechanics":{"echoGroups":1,"normalBoxes":2,"muteTiles":1},"solution":"DDDDRRRRRRUULLLLDDLLUURRRRRLUULLLRRRRRDD","teaches":["Hold the upper box on mute floor while the lower box travels through the side yard.","Use the long return path to shift the active box without pulling the muted box away."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P","M","B1"," "," "," "," ","#"],["#",".","#","#","#"," ","#"," ","#"],["#"," "," ","B1"," "," "," "," ","#"],["#"," ","#"," ","#","#","#",".","#"],["#"," "," "," "," "," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"2-07","title":"Staging Line","titleZh":"暂存线","type":"standard","humanSubjectiveRating":4,"mechanics":{"echoGroups":1,"normalBoxes":3,"muteTiles":1},"solution":"RRRRURDLLLUURLDDRRURULRDLDLLUURRR","teaches":["Mute floor can hold the upper line while the lower branch is staged.","Release the muted box only after the side box and lower target are aligned."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," ","B1","M"," ","B1",".","#"],["#"," "," "," ","#"," "," "," ","#"],["#","P"," ","B1"," "," ",".","#","#"],["#","#","#","#","#","#"," ",".","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"2-08","title":"Branch Relay","titleZh":"岔路接力","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":3,"muteTiles":1},"solution":"RRRRURDLLLUURLDDRRURULRRDLULDRDLLLUURRR","teaches":["Hold the upper box on mute floor while the lower branch is arranged.","Release the muted box only after the side box and lower target can move together."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," ","B1","M"," ","B1",".","#"],["#"," "," "," ","#"," "," "," ","#"],["#","P"," ","B1","."," "," ","#","#"],["#","#","#","#","#","#"," ",".","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"2-09","title":"Twin Hold","titleZh":"双重暂存","type":"standard","humanSubjectiveRating":5,"mechanics":{"echoGroups":1,"normalBoxes":3,"muteTiles":2},"solution":"RRRRURDUULLLLDRDRRRUDLURDLLLLURUL","teaches":["Two mute floors can hold different boxes during the same relay.","A box parked on the first mute floor can protect the upper lane while another box is released later."],"map":[["#","#","#","#","#","#","#","#","#"],["#",".","M","B1","M","B1"," ",".","#"],["#"," "," "," ","#"," "," "," ","#"],["#","P"," ","B1"," "," "," ","#","#"],["#","#","#","#","#","#"," ",".","#"],["#","#","#","#","#","#","#","#","#"]]}]},{"id":"grouped-echoes","title":"Grouped Echoes","titleZh":"多组回声","order":3,"unlock":{"standardCompletionsForNextChapter":2},"levels":[{"id":"3-01","title":"Two Voices","titleZh":"双声部","type":"required","humanSubjectiveRating":1,"mechanics":{"echoGroups":2,"normalBoxes":2},"solution":"RRRLLLDDRRR","teaches":["Each number is a separate echo group.","Pushing B1 does not move B2, and pushing B2 does not move B1."],"map":[["#","#","#","#","#","#","#","#"],["#","P"," ","B1"," ","."," ","#"],["#"," ","#","#","#"," "," ","#"],["#"," "," ","B2"," ","."," ","#"],["#","#","#","#","#","#","#","#"]]},{"id":"3-02","title":"Pair and Solo","titleZh":"双箱与独行","type":"required","humanSubjectiveRating":1,"mechanics":{"echoGroups":2,"normalBoxes":3},"solution":"RRRLLDRR","teaches":["Boxes with the same number still echo together.","A different-number box stays separate even when it is nearby."],"map":[["#","#","#","#","#","#","#","#"],["#","P"," ","B1"," ","."," ","#"],["#"," "," ","B2"," ","."," ","#"],["#"," "," ","B1"," ","."," ","#"],["#","#","#","#","#","#","#","#"]]},{"id":"3-03","title":"Three Voices","titleZh":"三声部","type":"required","humanSubjectiveRating":1,"mechanics":{"echoGroups":3,"normalBoxes":3},"solution":"RRRLLLDDRRRLLLDDRRR","teaches":["A level can contain three separate echo groups at once.","Each group can be solved without disturbing boxes from the other numbered groups."],"map":[["#","#","#","#","#","#","#","#"],["#","P"," ","B1"," ","."," ","#"],["#"," ","#","#","#"," "," ","#"],["#"," "," ","B2"," ","."," ","#"],["#"," ","#","#","#"," "," ","#"],["#"," "," ","B3"," ","."," ","#"],["#","#","#","#","#","#","#","#"]]},{"id":"3-04","title":"No Relay","titleZh":"回声不传递","type":"required","humanSubjectiveRating":1,"mechanics":{"echoGroups":2,"normalBoxes":4},"solution":"RRRRR","teaches":["A box moved by an echo can push a different-number box.","That pushed box does not trigger its own echo group."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P","B1"," "," "," "," ",".","#"],["#","#","#","#","#","#","#","#","#"],["#","B1","B2"," "," "," "," "," ","#"],["#","B2"," "," "," "," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"3-05","title":"Interlace","titleZh":"交织","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":4},"solution":"DDDDRRRRUULRDDRLUUUULLDDDURRR","teaches":["Two echo groups can be threaded through the same working space.","Use the independent groups to stage one pair while moving the other pair around it."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P"," ","B1"," ","."," "," ","#"],["#"," ","#"," ","#"," ","#"," ","#"],["#"," ","B2"," ","B1"," "," ",".","#"],["#"," ","#"," ","#"," ","#"," ","#"],["#"," "," ","."," ","B2"," ",".","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"3-06","title":"Triad Court","titleZh":"三色庭院","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":3,"normalBoxes":4},"solution":"DDRLUURRDDDURRRLDDRLLL","teaches":["A paired group can share the board with two independent solo groups.","Move each group only when its lane is ready, so the solved groups stay out of the way."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P"," ","B1"," ","."," "," ","#"],["#"," ","#"," ","#"," ","#"," ","#"],["#"," ","B2"," ","B3"," "," ",".","#"],["#"," ","#"," ","#"," ","#"," ","#"],["#"," ","."," "," ","B1"," ",".","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"3-07","title":"Side Rooms","titleZh":"侧室","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":3,"normalBoxes":5},"solution":"DDRRRRUURRRDDLDDLLUUUDLLLDDRRRUURRDDLLLL","teaches":["Extra boxes can be used as moving blockers while only some final cells are goals.","Different groups can open side-room routes for each other without echoing together."],"map":[["#","#","#","#","#","#","#","#","#","#"],["#","P"," ","B1"," "," ","."," "," ","#"],["#"," ","#","#","#"," ","#","#"," ","#"],["#"," "," ","B2"," "," ","B3"," "," ","#"],["#","#"," ","#","#"," ","#"," ","#","#"],["#"," ","."," ","B1"," ","B2"," ",".","#"],["#","#","#","#","#","#","#","#","#","#"]]},{"id":"3-08","title":"Outer Ring","titleZh":"外环","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":3,"normalBoxes":5},"solution":"DDRRLLUURRRRDRDLLLRRUULLLLDDDURRDDRRR","teaches":["A loop can let one group travel around boxes that are staged as blockers.","Use the outer route to reposition one pair without disturbing the center solo group too early."],"map":[["#","#","#","#","#","#","#","#","#","#"],["#","P"," ","B1"," "," ","."," "," ","#"],["#"," ","#","#","#"," "," ","#"," ","#"],["#"," ","B2"," ","B3"," ","B1"," "," ","#"],["#"," ","#"," ","#","#","#"," "," ","#"],["#"," ","."," ","B2"," "," ","."," ","#"],["#","#","#","#","#","#","#","#","#","#"]]},{"id":"3-09","title":"Switchback","titleZh":"折返","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":4,"normalBoxes":6},"solution":"DDRRRRUULLRRRRRDDLLLRRDDLLLLLRUUUDLRRRRR","teaches":["Four numbered groups can share a narrow route while only matching numbers echo together.","Use the switchback corridor to clear one group, then return through the same space for another group."],"map":[["#","#","#","#","#","#","#","#","#","#"],["#","P"," ","B1"," "," ","."," "," ","#"],["#"," ","#"," ","#"," ","#","#"," ","#"],["#"," ","B2"," ","B3"," ","B1"," ",".","#"],["#","#","#"," ","#","#","#"," ","#","#"],["#","."," ","B4"," ","B2"," ","."," ","#"],["#","#","#","#","#","#","#","#","#","#"]]},{"id":"3-10","title":"Courtyard Lock","titleZh":"中庭锁","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":4,"normalBoxes":6},"solution":"DDRLUURRRRDDLRUULLLLDDRLUURRRRDDRDDLLLL","teaches":["Several groups can share a central yard while each group still needs a different route out.","Solve the upper and lower spaces in an order that keeps the middle passage open."],"map":[["#","#","#","#","#","#","#","#","#","#"],["#","P"," ","B1"," "," ","."," "," ","#"],["#"," ","#","#","#"," ","#"," ","#","#"],["#"," ","B2"," ","B3"," ","B1"," ",".","#"],["#","#"," ","#","#","#"," ","#"," ","#"],["#","."," ","B4"," ","B2"," ","."," ","#"],["#","#","#","#","#","#","#","#","#","#"]]}]},{"id":"mixed-foundations","title":"Mixed Foundations","titleZh":"混合基础","order":4,"unlock":{"standardCompletionsForNextChapter":3},"levels":[{"id":"4-01","title":"Relay Loop","titleZh":"接力环","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":4,"muteTiles":1},"solution":"RRRRUULLRRRRUULLLDDLDDLLUURRRRR","teaches":["Mute floors can isolate one echo group while another group moves through the same loop.","Use the independent numbered groups to relay boxes around a route that would fail if every same-number box stayed active."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," ","."," ","B2"," "," ","#"],["#"," ","#","#"," ","#","#"," ","#"],["#"," "," ","B1","M"," "," ",".","#"],["#"," ","#"," ","#"," ","#"," ","#"],["#","P"," ","B1"," "," ","B2"," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"4-02","title":"Upper Split","titleZh":"上侧分流","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":4,"muteTiles":1},"solution":"RRRRUULLLRRRRRUULLLLLLDDRRR","teaches":["Use the mute floor to hold the central group while the second group crosses the upper side path.","The two numbered groups can solve different parts of the board without sharing every corridor."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," "," "," "," "," "," ","#"],["#","B2","#","#","B2","#","#"," ","#"],["#"," "," ","B1","M","."," "," ","#"],["#",".","#"," ","#"," ","#"," ","#"],["#","P"," ","B1","."," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"4-03","title":"Right Column","titleZh":"右柱","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":4,"muteTiles":1},"solution":"RRRRUULLLRRUULLLDDRRDDRLLLUDRRRRRRUU","teaches":["A side column can use one echo group while the middle mute floor holds the other group in place.","Move the right-side group only after the central group has opened the vertical lane."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," "," "," "," "," ",".","#"],["#"," ","#","#"," ","#","#","B2","#"],["#","."," ","B1","M"," "," ","B2","#"],["#"," ","#"," ","#",".","#"," ","#"],["#","P"," ","B1"," "," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"4-04","title":"Vertical Split","titleZh":"竖向分流","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":4,"muteTiles":1},"solution":"DDDDRRUUUDDDRRUUUULLDDD","teaches":["The same mute-and-group idea can be used in a vertical route instead of a horizontal loop.","Use the upper and lower lanes separately so the muted group does not pull the other group out of place."],"map":[["#","#","#","#","#","#","#"],["#","P","."," ","B2"," ","#"],["#"," ","#"," ","#"," ","#"],["#","B1"," ","B1","#"," ","#"],["#",".","#","M","B2"," ","#"],["#"," "," ","."," "," ","#"],["#"," ","#"," ","#"," ","#"],["#"," "," "," ","#"," ","#"],["#","#","#","#","#","#","#"]]},{"id":"4-05","title":"Twin Relay","titleZh":"双暂存接力","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":4,"muteTiles":2},"solution":"RRRRURDLLLLUURRRDDLLUDRRUURLLLL","teaches":["Two mute floors can hold the main echo group while a separate group crosses the middle lane.","Use the second numbered group as a short relay instead of sending every box through the same path."],"map":[["#","#","#","#","#","#","#","#","#"],["#",".","M","B1","M","B1"," ",".","#"],["#"," "," ","B2","#"," "," ",".","#"],["#","P"," ","B1"," "," "," ","#","#"],["#","#","#","#","#","#"," ",".","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"4-06","title":"Lower Annex","titleZh":"下侧室","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":3,"muteTiles":1},"solution":"DDDDRRRRDLRURRUULLLLDDLLUURRRRRLUULLLRRRRRDD","teaches":["Use the lower annex for the independent group before returning to the main mute route.","The side-room box cannot replace the main echo group, so the mute floor still has to separate the paired boxes."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P","M","B1"," "," "," "," ","#"],["#",".","#","#","#"," ","#"," ","#"],["#"," "," "," ","B1"," "," "," ","#"],["#"," ","#"," ","#","#","#",".","#"],["#"," "," "," "," "," "," "," ","#"],["#","#","#",".","B2"," ","#","#","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"4-C1","title":"Split Circuit","titleZh":"分流环","type":"challenge","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":4,"muteTiles":1},"solution":"RRRRUULLLRDDLLUUUDDDRRRRUULUURRRDDLRDDLLLLUURRRLDDRRUUU","teaches":["Two echo groups can both need the same mute loop, but they do not need to move through it at the same time.","Park one group with the mute floor, then use the independent group to finish a different side of the circuit."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," ","."," "," "," ",".","#"],["#"," ","#","#"," ","#","#"," ","#"],["#"," "," ","B1","M"," ","B2"," ","#"],["#"," ","#"," ","#"," ","#"," ","#"],["#","P"," ","B1"," "," ","B2"," ","#"],["#","#","#","#","#","#","#","#","#"]]}]},{"id":"inertia-echoes","title":"Inertia Echoes","titleZh":"滑行回声","order":5,"unlock":{"standardCompletionsForNextChapter":2},"levels":[{"id":"5-01","title":"Hand Slide","titleZh":"手推滑行","type":"required","humanSubjectiveRating":1,"mechanics":{"echoGroups":1,"inertiaBoxes":1},"solution":"RR","teaches":["Pushing an inertia box directly makes it slide too.","Direct pushes and echo pushes use the same sliding rule."],"map":[["#","#","#","#","#","#","#","#"],["#","P"," ","I1"," "," ",".","#"],["#","#","#","#","#","#","#","#"]]},{"id":"5-02","title":"Remote Slide","titleZh":"远程滑行","type":"required","humanSubjectiveRating":1,"mechanics":{"echoGroups":1,"normalBoxes":1,"inertiaBoxes":1},"solution":"RR","teaches":["An inertia box belongs to its numbered echo group.","When pushed by echo, an inertia box slides until blocked."],"map":[["#","#","#","#","#","#","#","#"],["#","P"," ","B1"," ","#","#","#"],["#","#","#","#","#","#","#","#"],["#"," ","I1"," "," "," ",".","#"],["#","#","#","#","#","#","#","#"]]},{"id":"5-03","title":"Brake Box","titleZh":"刹车箱","type":"required","humanSubjectiveRating":1,"mechanics":{"echoGroups":3,"normalBoxes":2,"inertiaBoxes":1},"solution":"RRD","teaches":["An inertia box stops before another box.","An inertia box does not push the box it stops against."],"map":[["#","#","#","#","#","#","#","#"],["#","P","I1"," "," ","B2"," ","#"],["#","#","#","B3","#","#","#","#"],["#","#","#",".","#","#","#","#"],["#","#","#","#","#","#","#","#"]]},{"id":"5-04","title":"Mute Stop","titleZh":"静音停靠","type":"required","humanSubjectiveRating":1,"mechanics":{"echoGroups":1,"inertiaBoxes":1,"muteTiles":1},"solution":"RRRURD","teaches":["An inertia box stops when it slides onto a mute floor.","A muted inertia box can be pushed directly off the mute floor one cell at a time."],"map":[["#","#","#","#","#","#","#","#"],["#","#","#","#"," "," ","#","#"],["#","P","I1"," ","M"," "," ","#"],["#","#","#","#","#"," ","#","#"],["#","#","#","#","#",".","#","#"],["#","#","#","#","#","#","#","#"]]},{"id":"5-05","title":"Moving Brake","titleZh":"移动刹车","type":"required","humanSubjectiveRating":1,"mechanics":{"echoGroups":2,"normalBoxes":3,"inertiaBoxes":2},"solution":"RR","teaches":["A same-group normal box in front of an inertia box moves with the echo.","The inertia box can slide into the space behind that moving box, then stop."],"map":[["#","#","#","#","#","#","#","#"],["#","P","B1","I1","B1"," ",".","#"],["#","#","#","#","#","#","#","#"],["#","I1","B2"," "," "," "," ","#"],["#","#","#","#","#","#","#","#"]]},{"id":"5-06","title":"Chain Contrast","titleZh":"链式对比","type":"required","humanSubjectiveRating":1,"mechanics":{"echoGroups":4,"normalBoxes":4,"inertiaBoxes":3},"solution":"DDDDRRU","teaches":["An inertia box cannot push a directly adjacent different-number box.","A same-number box in front can move away with the echo, letting the inertia box slide behind it."],"map":[["#","#","#","#","#","#","#","#"],["#","P","I2","I3"," "," "," ","#"],["#"," ","#","B4","#","#","#","#"],["#"," ","#",".","#"," "," ","#"],["#"," ","#","B4","#","#","#","#"],["#"," ","B1","I1","B1"," "," ","#"],["#","#","#","#","#","#","#","#"]]},{"id":"5-07","title":"Corner Release","titleZh":"转角释放","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":1,"inertiaBoxes":1,"muteTiles":1},"solution":"RDRULULDLDDRULURURDRDLUURDLLDD","teaches":["Use the mute floor to stop the inertia box before releasing it around a corner.","The same-group normal box also moves on each push, so it has to be kept useful instead of becoming a blocker."],"map":[["#","#","#","#","#","#","#"],["#"," "," ","B1"," "," ","#"],["#"," ","P"," ","M"," ","#"],["#"," "," ","I1",".","#","#"],["#"," "," "," ","#"," ","#"],["#"," ","."," ","#"," ","#"],["#","#","#","#","#","#","#"]]},{"id":"5-08","title":"Loop Brake","titleZh":"环路刹车","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"inertiaBoxes":3},"solution":"DDDURRDDDRRUUULLLLUURRRRDDDRDL","teaches":["Use the loop to reposition the player while each group changes the stopping points for the next slide.","The normal boxes move one cell while the inertia boxes keep sliding, so each push has to leave the loop usable."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P"," "," "," ","I1","."," ","#"],["#"," ","#","#","#"," ","#"," ","#"],["#","B1"," "," "," "," ","#"," ","#"],["#"," ","#"," ","#","I2"," "," ","#"],["#"," ","."," ","B2"," ","."," ","#"],["#"," "," "," ","I2"," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"5-09","title":"Offset Drift","titleZh":"错位漂移","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"inertiaBoxes":2},"solution":"LDDLLUDLLUUUURRDDLRUULLDDDDRRU","teaches":["Stage one echo group from an offset corridor so its normal and inertia boxes land at different stopping points.","Use the independent normal box without letting it block the longer slides across the room."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," "," "," "," "," ",".","#"],["#"," ","#"," ","#"," "," ",".","#"],["#"," ","B2",".","#"," ","P"," ","#"],["#"," ","I1","B1","#"," ","#"," ","#"],["#"," "," "," "," "," ","I1"," ","#"],["#",".","#"," "," "," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"5-10","title":"Mute Crossing","titleZh":"静音交叉","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":1,"inertiaBoxes":2,"muteTiles":1},"solution":"LLULLDLDRRDRURULLDLULDRRRDRRULL","teaches":["A mute floor can control where one sliding box stops while another group crosses the same space.","Separate a mixed normal-and-inertia group from an independent inertia box, then choose which boxes occupy the goals."],"map":[["#","#","#","#","#","#","#","#"],["#","#","."," "," ","I2"," ","#"],["#"," ","B2"," "," "," ","P","#"],["#"," "," ",".","M"," "," ","#"],["#","I1"," "," "," "," "," ","#"],["#","#","#","#","#","#","#","#"]]},{"id":"5-11","title":"Twin Docks","titleZh":"双停靠点","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"inertiaBoxes":2,"muteTiles":2},"solution":"RLDDDDRRRUULLLUURRRDULLLDDDDRRRUUR","teaches":["Two same-group inertia boxes can dock on separate mute floors with one push.","Release the muted boxes from different approaches so each one lands on the correct goal."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P","I1"," ","M"," "," "," ","#"],["#"," ","#","#"," ",".","#"," ","#"],["#"," ","I1"," ","M"," "," ",".","#"],["#"," ","#","#"," ","#","#"," ","#"],["#"," "," "," "," "," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"5-12","title":"Diagonal Relay","titleZh":"斜向接力","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"inertiaBoxes":2},"solution":"LLULDDDUUUURRRLLDDRRRRUULRD","teaches":["Use the center space as a transfer point between separated diagonal goals.","The two inertia boxes share one echo group, so a single push can prepare one lane while disrupting another."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," ","B1"," ","."," "," "," ","#"],["#"," "," ","#","#","#"," ","I1","#"],["#","B2"," "," ","P"," ","."," ","#"],["#"," ","#","I1"," "," ","#"," ","#"],["#"," "," ","."," "," "," "," ","#"],["#","."," ","#","#","#"," "," ","#"],["#","#","#","#","#","#","#","#","#"]]}]},{"id":"heavy-echoes","title":"Heavy Echoes","titleZh":"重箱回声","order":6,"unlock":{"standardCompletionsForNextChapter":4},"levels":[{"id":"6-01","title":"Remote Weight","titleZh":"远程重箱","type":"required","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":1,"heavyBoxes":1},"solution":"RRRR","teaches":["A heavy box cannot be pushed directly by the player.","A heavy box still moves when another same-group box is pushed."],"map":[["#","#","#","#","#","#","#","#"],["#","P"," ","B1"," "," "," ","#"],["#"," "," ","#"," "," "," ","#"],["#"," ","H1"," "," ","."," ","#"],["#","#","#","#","#","#","#","#"]]},{"id":"6-02","title":"Heavy Gate","titleZh":"重门","type":"required","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"heavyBoxes":1},"solution":"RRLLDDDDRR","teaches":["A heavy box can block a passage because it cannot be pushed directly.","Move a same-group normal box to move the heavy box out of the way."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P"," ","B1"," "," "," "," ","#"],["#"," ","#","#","#","#","#","#","#"],["#","H1","."," "," "," "," "," ","#"],["#"," ","#","#","#","#","#","#","#"],["#"," ","B2"," ","."," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"6-03","title":"Muted Weight","titleZh":"静音重箱","type":"required","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":1,"heavyBoxes":1,"muteTiles":1},"solution":"RRLDDR","teaches":["A heavy box on a mute floor can be pushed directly by the player.","Once the heavy box leaves the mute floor, it becomes immovable by direct push again."],"map":[["#","#","#","#","#","#"],["#","P"," ","B1"," ","#"],["#"," "," ","#"," ","#"],["#"," ","H1","M",".","#"],["#","#","#","#","#","#"]]},{"id":"6-04","title":"Side Pocket","titleZh":"侧袋重箱","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":3,"normalBoxes":3,"heavyBoxes":2},"solution":"RRUULLLLLDDRUDRRRRURDDDUUUULLLLLDDLDDRRR","teaches":["Use the side pocket without sealing off the handles that still need to move heavy boxes.","The independent normal box and the two heavy groups share the same lower packing area, so the order matters more than the distance."],"map":[["#","#","#","#","#","#","#","#","#","#"],["#","."," "," "," "," "," "," "," ","#"],["#"," ","B3","#","#","#"," "," "," ","#"],["#"," ","B2"," ","P"," "," "," ","H2","#"],["#"," ","#","#"," "," ","#"," "," ","#"],["#"," "," ","B1"," ",".","#"," "," ","#"],["#"," "," ","H1"," ","."," ",".",".","#"],["#","#","#","#","#","#","#","#","#","#"]]},{"id":"6-05","title":"Mute Handoff","titleZh":"静音交接","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"heavyBoxes":2,"muteTiles":1},"solution":"RRLDDLDDRRRDRRULDLURDRRUUULLLDURRRDDLLDLLURRLLLLUURR","teaches":["Use the mute floor as a handoff point: echo can place a heavy box there, then the player can push it directly.","The second group still has to be packed around that release, so the mute step is part of the whole route instead of a separate trick."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P"," ","B1"," ","#"," "," ","#"],["#"," "," ","#","#","#"," "," ","#"],["#"," ","H1","M","."," "," "," ","#"],["#"," ","#","#"," ","#","#"," ","#"],["#"," ","B2"," "," ","H2","."," ","#"],["#"," "," "," "," "," "," ",".","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"6-06","title":"Upper Knot","titleZh":"上层结","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":3,"normalBoxes":3,"heavyBoxes":2},"solution":"DDDLDLLURUULDRDDRURULDLLUURDRDLDLULUURDDULLD","teaches":["Untie the upper heavy pair without trapping the lower normal box route.","The compact corner has enough room to solve, but the heavy boxes remove several direct-looking pushes."],"map":[["#","#","#","#","#","#","#","#"],["#","#","."," ","#"," ","P","#"],["#",".","H2","B2"," ","#"," ","#"],["#"," "," ","B3"," ","H1"," ","#"],["#"," "," "," ","B1"," "," ","#"],["#",".","#","."," ",".","#","#"],["#","#","#","#","#","#","#","#"]]},{"id":"6-07","title":"Narrow Handoff","titleZh":"窄道交接","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"heavyBoxes":2,"muteTiles":1},"solution":"URRRDDDDLLLUULRDDLRUULLDLDRRRRLUULRRRURULDRDDDLRUULLLUUR","teaches":["Use the mute floor inside a compact corridor to transfer a heavy box from echo movement to direct pushing.","Both groups share the same narrow passage, so moving one handle too early can block the other group's route."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," ","."," "," "," ","."," ","#"],["#","H1","#","#","P","#","B1"," ","#"],["#","."," ","M"," "," ","H2"," ","#"],["#"," "," ","#"," ","#","#"," ","#"],["#"," "," "," "," ",".","B2"," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"6-08","title":"Open Pivot","titleZh":"开口枢纽","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":3,"normalBoxes":3,"heavyBoxes":2},"solution":"DRURRDRDRDDLUURULLULLLDRRRLDDRRURRULLLLULLDRLDDRRUULUR","teaches":["Use the open center as a pivot without losing access to the side pockets.","Three groups share the same compact route, so a handle that looks solved may still be needed to move a heavy box later."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P"," "," ",".","#"," ",".","#"],["#"," ","B1"," "," "," ","H2"," ","#"],["#"," ","#"," ","#"," "," "," ","#"],["#"," ","H1"," "," ","B2"," "," ","#"],["#","."," ","B3","#"," ","."," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"6-09","title":"Pillar Route","titleZh":"立柱路线","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":3,"normalBoxes":3,"heavyBoxes":2},"solution":"DDDDRRRRRLULDLUDLLUUURURDRRDDLLRRUULLDULLDDRLUURRRRDDLDLUUULLDDR","teaches":["Use the staggered pillars to change which heavy box can be moved without losing the handle path.","The open cells around the lower goals look generous, but the heavy boxes make the route order matter."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P"," ",".","#"," "," ",".","#"],["#"," ","B1"," "," "," ","H2"," ","#"],["#"," ","#"," ","#"," ","#"," ","#"],["#"," ","H1"," ","B2"," ","#"," ","#"],["#"," ","."," ","B3"," "," ",".","#"],["#","#","#","#","#","#","#","#","#"]]}]},{"id":"mixed-forces","title":"Mixed Forces","titleZh":"混合力","order":7,"unlock":{"standardCompletionsForNextChapter":4},"levels":[{"id":"7-01","title":"Split Weight","titleZh":"分重","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"inertiaBoxes":1,"heavyBoxes":1},"solution":"LDDRDRUURRDRULLDLLLUUURRDDULLDDRRRURD","teaches":["Use one group as a heavy-box handle while the other group has to account for sliding movement.","The two mechanisms solve separate parts of the board, but their routes share the same compact lower turn."],"map":[["#","#","#","#","#","#","#","#"],["#"," "," "," "," "," ","#","#"],["#"," ","P"," ","H1","#",".","#"],["#"," ","#"," "," ","B2"," ","#"],["#"," "," ","B1"," "," ",".","#"],["#","I2"," ",".","#",".","#","#"],["#","#","#","#","#","#","#","#"]]},{"id":"7-02","title":"Muted Weightline","titleZh":"静音重线","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"heavyBoxes":1,"muteTiles":1},"solution":"DRRRRUURUULDDULLLLDDRUDDRRRUDLLLUUURRRRDL","teaches":["Use the mute floor to make one heavy-box adjustment that echo movement alone cannot replace.","The second group has its own target pressure, so the mute step has to leave the main route open."],"map":[["#","#","#","#","#","#","#","#"],["#","."," "," ",".","B2"," ","#"],["#"," "," "," "," "," "," ","#"],["#"," ","M","#",".","B1"," ","#"],["#","P","H1"," ","#"," ","#","#"],["#"," "," "," "," "," "," ","#"],["#","#","#","#","#","#","#","#"]]},{"id":"7-03","title":"Brake Annex","titleZh":"刹车侧室","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"inertiaBoxes":1,"muteTiles":1},"solution":"LLDLLLURRDRRULULDLLDRLDRRRU","teaches":["Use the mute floor as a brake for the sliding group before the independent group can finish the lower side.","The inertia box and its normal handle share one route, while the second group keeps the side annex from being free space."],"map":[["#","#","#","#","#","#","#","#"],["#","#"," "," "," ","I1"," ","#"],["#"," ","B1"," ","."," ","P","#"],["#"," "," ",".","M"," "," ","#"],["#"," ","B2"," "," ","."," ","#"],["#","#","#","#","#","#","#","#"]]},{"id":"7-04","title":"Shared Driver","titleZh":"共用驱动","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"inertiaBoxes":1,"heavyBoxes":1},"solution":"RRRDRDDLDLLLURDRRRUUDDLLLURDRRULLDLUUU","teaches":["Use one normal box as the shared driver for both a heavy box and an inertia box in the same group.","The independent box changes the packing order, so the shared group cannot be treated as a separate cleanup step."],"map":[["#","#","#","#","#","#","#","#"],["#"," ","P","."," ",".","#","#"],["#","#","#"," ","#"," "," ","#"],["#"," ","."," ","#","I1",".","#"],["#","#"," "," ","B1","B2"," ","#"],["#","H1"," "," "," "," "," ","#"],["#","#","#","#","#","#","#","#"]]},{"id":"7-05","title":"Double Handoff","titleZh":"双重交接","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"heavyBoxes":2,"muteTiles":1},"solution":"URRRDDDDLLLUULRDDLRUURRURULDDLLLLDLDRRLUURLDDRRUUUUR","teaches":["Use the mute floor as the transfer point for one heavy group while the other heavy group still needs echo control.","Both groups share the same narrow handoff route, so releasing one side too early can close the route for the other."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," ","."," "," "," ","."," ","#"],["#","H1","#","#","P","#","B1"," ","#"],["#"," "," ","M"," ",".","H2"," ","#"],["#"," "," ","#"," ","#","#"," ","#"],["#"," "," "," "," ",".","B2"," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"7-06","title":"Weighted Brake","titleZh":"重刹车","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":1,"inertiaBoxes":1,"heavyBoxes":1,"muteTiles":1},"solution":"URRRDRDLUURRDLLULLDRDRRULULLDRR","teaches":["Use one normal box to drive both a heavy box and a sliding box through the same route.","The mute floor has to stop and release the moving group before the final packing order works."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," ","B1"," "," "," "," ","#"],["#"," ","P"," ","M"," ","."," ","#"],["#"," "," ","I1"," "," "," ","#","#"],["#"," ","H1"," "," ","#"," "," ","#"],["#"," ","."," "," ","#"," ",".","#"],["#","#","#","#","#","#","#","#","#"]]}]},{"id":"swap-echoes","title":"Swap Echoes","titleZh":"交换回声","order":8,"unlock":{"standardCompletionsForNextChapter":4},"levels":[{"id":"8-01","title":"First Swap","titleZh":"初次交换","type":"required","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":3,"swapGroups":1},"solution":"RDDRLLD","teaches":["A swap pair exchanges the numbers of two boxes standing on it.","After a swap, the new number controls which boxes echo together."],"map":[["#","#","#","#","#","#","#"],["#","P","B1","X1","#","#","#"],["#"," "," "," ","#","#","#"],["#"," "," ","B2","X1","#","#"],["#","B1","#"," ",".","#","#"],["#"," ","#","#","#","#","#"],["#","#","#","#","#","#","#"]]},{"id":"8-02","title":"Weight Transfer","titleZh":"重量转移","type":"required","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":3,"heavyBoxes":1,"swapGroups":1},"solution":"RDRRDLULLD","teaches":["Swap floors can change which normal box controls a heavy box.","A swapped heavy box keeps being heavy; only its number changes."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P","B1","X1"," "," "," "," ","#"],["#"," "," "," "," "," ","H2"," ","#"],["#","B1","#"," ","B2","#","X1"," ","#"],["#"," ","#","#"," ","#","."," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"8-03","title":"After Slide","titleZh":"滑停之后","type":"required","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"inertiaBoxes":1,"swapGroups":1},"solution":"RRLDURRD","teaches":["An inertia box can cross a swap floor while sliding.","Swap floors exchange numbers only after the whole move ends and two boxes are resting on the pair."],"map":[["#","#","#","#","#","#","#"],["#","P","B1","I2","X1","X1","#"],["#"," ","B2","#"," "," ","#"],["#","#"," "," ","."," ","#"],["#","#","#","#","#","#","#"]]},{"id":"8-04","title":"Route Swap","titleZh":"换路","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":3,"normalBoxes":4,"swapGroups":1},"solution":"ULURDDLDRRURUULLULDDRDDLUU","teaches":["Use a swap pair to change which box answers the next echo command.","The target is simple, but the route only opens after the numbered groups are reassigned."],"map":[["#","#","#","#","#","#","#"],["#"," "," ","B2","#"," ","#"],["#"," "," ","B2"," ","B3","#"],["#","X1"," "," "," ",".","#"],["#","#"," ","P"," "," ","#"],["#"," "," ","B1"," ","X1","#"],["#","#","#","#","#","#","#"]]},{"id":"8-05","title":"Weight Relay","titleZh":"重箱接力","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"heavyBoxes":1,"swapGroups":1},"solution":"LLLDDDRLUURRDDLLURDRULUURRDLLULDDRDL","teaches":["Use the swap pair to hand heavy-box control from one numbered group to another.","After the relay, the same normal box route also has to finish the target placement."],"map":[["#","#","#","#","#","#","#"],["#","#"," "," "," ","P","#"],["#"," "," "," ","H1"," ","#"],["#","#"," ","B2","X1","X1","#"],["#"," "," ","B1"," "," ","#"],["#","#"," ","#"," "," ","#"],["#","."," ","#"," "," ","#"],["#","#","#","#","#","#","#"]]},{"id":"8-06","title":"Glide Switch","titleZh":"滑行换号","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"inertiaBoxes":1,"swapGroups":1},"solution":"RDDLDDRLUUUURRLDDLDDRUUULUURDDDDRDL","teaches":["Use the swap pair to give an inertia box a new number before its final slide.","One normal box becomes the remote control while the other is left behind by the exchange."],"map":[["#","#","#","#","#","#","#"],["#"," "," "," ","#","#","#"],["#","P"," ","I2"," ","X1","#"],["#","B1"," ","X1","#"," ","#"],["#"," "," "," ","#"," ","#"],["#"," "," "," ","#",".","#"],["#",".","B1"," ","#","#","#"],["#","#","#","#","#","#","#"]]},{"id":"8-07","title":"Staggered Relay","titleZh":"错位接力","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":3,"normalBoxes":6,"swapGroups":2},"solution":"RRRRRRDULLDULLLDDDDRDL","teaches":["Chain two swap pairs so one transferred number becomes the key to the next transfer.","The second swap pair is offset; the blocker has to be staged before the first swapped box arrives."],"map":[["#","#","#","#","#","#","#","#","#","#","#","#","#","#"],["#","P"," "," "," "," "," "," "," "," ","#","B2","#","#"],["#"," ","B1"," ","#","B2","#","B3","#","B1","#","X2","#","#"],["#"," "," "," ","#"," ","#"," ","#","X2","#","X3","B3","#"],["#"," "," "," ","#","#","#","#","#","#","#","#","X3","#"],["#"," "," "," ","#","#","#","#","#","#","#","#"," ","#"],["#"," "," "," ","#","#","#","#","#","#","#","."," ","#"],["#","#","#","#","#","#","#","#","#","#","#","#","#","#"]]},{"id":"8-08","title":"Muted Exchange","titleZh":"静音交换","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":3,"muteTiles":1,"swapGroups":1},"solution":"RRRLLLUURRRUURRRDDLLLLDDRLUULRDDLLUUUDRRRRR","teaches":["Use the mute floor as a temporary handoff point before committing to the swap.","After the exchange, the box that was parked near the mute floor becomes the route back to the upper target."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," ","."," "," "," "," ","#"],["#"," ","#","#"," ","#","#"," ","#"],["#"," "," ","B1","M","X1"," ",".","#"],["#"," ","#"," ","#"," ","#"," ","#"],["#","P"," ","B2"," ","X1","B2"," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"8-09","title":"Column Return","titleZh":"竖向回环","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":3,"swapGroups":1},"solution":"DDDUUURRDDDRRDDDLLUUURRUUULLLLDDDDRRUUUDLLUURRRLDDDDD","teaches":["Use the swap pair inside a vertical loop to change which group controls the return route.","The lower box has to trade numbers before the upper target can be reached cleanly."],"map":[["#","#","#","#","#","#","#"],["#","P"," "," "," "," ","#"],["#"," ","#"," ","#"," ","#"],["#","B2"," ","B1","#",".","#"],["#"," ","#"," "," "," ","#"],["#","X1"," ","X1","#"," ","#"],["#","B2","#"," ","#"," ","#"],["#"," "," ","."," "," ","#"],["#","#","#","#","#","#","#"]]}]},{"id":"portal-echoes","title":"Portal Echoes","titleZh":"传送回声","order":9,"unlock":{"standardCompletionsForNextChapter":4},"levels":[{"id":"9-01","title":"Other Side","titleZh":"另一侧","type":"required","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":1,"portalGroups":1},"solution":"RR","teaches":["A box pushed onto a portal pair occupies the shared portal floor.","Pushing that box again sends it out from the paired portal tile."],"map":[["#","#","#","#","#","#"],["#","P","B1","O1"," ","#"],["#"," ","#"," "," ","#"],["#"," ","O1","."," ","#"],["#","#","#","#","#","#"]]},{"id":"9-02","title":"Reach Through","titleZh":"隔空触达","type":"required","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":1,"portalGroups":1},"solution":"RR","teaches":["The player can stand on a portal pair just like a box can.","The next move leaves from the paired portal tile in the same direction."],"map":[["#","#","#","#","#"],["#","P","O1"," ","#"],["#","#","#"," ","#"],["#","O1","B1",".","#"],["#","#","#","#","#"]]},{"id":"9-03","title":"Handoff","titleZh":"接力","type":"required","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":2,"portalGroups":1},"solution":"RRRR","teaches":["A box entering an occupied portal pushes the current occupant out from the paired portal tile.","The entering box stays on the shared portal floor and can be pushed out on a later move."],"map":[["#","#","#","#","#","#","#","#"],["#","P","B1","B1","O1"," ","#","#"],["#","#","#","#","#"," ","#","#"],["#","#","O1"," ",".",".","#","#"],["#","#","#","#","#","#","#","#"]]},{"id":"9-04","title":"Side Return","titleZh":"侧路回返","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":2,"portalGroups":1},"solution":"RRRRDDDDRRRLLLRLUURRRRDDDDUDLLLLUDRRRRRLR","teaches":["Use the portal pair as a side return route instead of a straight shortcut.","Both boxes share one echo group, so each portal push also changes the other box's position."],"map":[["#","#","#","#","#","#","#","#","#"],["#","P"," ","B1"," "," "," "," ","#"],["#"," ","#","#","#"," ","#"," ","#"],["#","O1"," "," "," "," ","#",".","#"],["#"," ","#","#","#"," ","#"," ","#"],["#"," "," ","B1"," ","O1"," ",".","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"9-05","title":"Double Handoff","titleZh":"双门接续","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":2,"portalGroups":2},"solution":"DDDUDDRLUULLDDLRRRUDUURLDDRDLUDDRLLLUUDDRLLLDUUURRRR","teaches":["Use two portal pairs in sequence instead of treating each pair as a separate shortcut.","Both portal groups are needed to place the shared echo group onto both goals."],"map":[["#","#","#","#","#","#","#","#"],["#","P","B1","O2","#","#","#","#"],["#"," ","#"," ","#","#","#","#"],["#","O2"," ","O3"," "," ","#","#"],["#"," ","#",".","#","O3",".","#"],["#"," ","B1"," "," "," "," ","#"],["#","#","#","#","#","#","#","#"]]},{"id":"9-06","title":"Muted Gate","titleZh":"静门","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":2,"muteTiles":1,"portalGroups":1},"solution":"RDRRDRDRDRRUUULURRDRRULDDRDDRRRUULUURDRRDRULLLULDRRR","teaches":["Use the portal pair to reach a route that cannot be handled from the starting side.","Park one same-group box on mute floor so the other box can finish the portal-side alignment."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," ","P"," "," "," "," ","#"],["#","#","#"," ","B1"," ","M",".","#"],["#"," ","#","."," ","#"," "," ","#"],["#","O1"," ","#"," "," ","#","O1","#"],["#"," "," ","B1"," "," "," ","#","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"9-07","title":"Slipstream","titleZh":"滑流","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":1,"inertiaBoxes":1,"portalGroups":1},"solution":"ULLLDLRRURRDLULLDLRRRRRDRRULDLULLLLLRRRRRULDLLUR","teaches":["Push the normal box to trigger a remote same-group inertia box.","The inertia box keeps sliding after it passes through the portal pair."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," ","I1"," ","O1","#","#","#","#"],["#","#","#","#","#","#","#","#","#"],["#"," "," "," ","."," ","#"," ","#"],["#","O1","B1"," ","P"," "," ",".","#"],["#"," ","#"," ","#"," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"9-08","title":"Heavy Transit","titleZh":"重箱转送","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":1,"heavyBoxes":1,"portalGroups":1},"solution":"RDRRULDLULUURDLDDRRULLULDLDRLURURUL","teaches":["Use a normal box as the handle for moving a same-group heavy box.","Route the heavy box through the portal pair because it cannot be pushed directly."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," ",".","H1"," "," ","#"," ","#"],["#"," ","O1"," "," "," ","#"," ","#"],["#","."," ","O1","P"," ","B1"," ","#"],["#"," "," ","#"," "," "," "," ","#"],["#","#"," "," ","#"," ","#"," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"9-09","title":"Split Passage","titleZh":"分路传送","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"portalGroups":1},"solution":"LLUUUURRDLULDDDUURRRULRRRDRDDDDRDDLLURDRU","teaches":["Use the portal with one echo group while keeping the other group on a separate route.","The two groups must stay independent so one box can cross the portal without dragging the other box out of position."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," ","B2"," ","O1"," "," "," ","#"],["#"," ","B1"," "," ","#"," "," ","#"],["#"," "," ","#"," ",".","#"," ","#"],["#"," ","#"," "," "," "," ","O1","#"],["#","."," ","P"," "," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]}]},{"id":"converged-echoes","title":"Converged Echoes","titleZh":"汇流回声","order":10,"unlock":{"standardCompletionsForNextChapter":5},"levels":[{"id":"10-01","title":"Cross Exchange","titleZh":"交叉交换","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":3,"swapGroups":1,"portalGroups":1},"solution":"RRRRRDLDRURURRDDLDLUULLURLRLDLDRRRRLUURRDRDLLLLULD","teaches":["Use the portal pair to cross between separated routes before committing to the swap.","The swap pair changes which boxes echo together, so the final target order cannot be reached by routing alone."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," ","#"," "," "," "," "," ","#"],["#"," ",".","O1"," "," "," ","#","#"],["#"," "," "," "," ","#"," "," ","#"],["#"," "," ","B1","X1"," "," ","B2","#"],["#","B1",".","#"," "," "," ","X1","#"],["#","#","#","#","#","#","#","#","#"],["#","P"," "," "," "," ","O1"," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"10-02","title":"Glide Relay","titleZh":"滑行接力","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"inertiaBoxes":1,"swapGroups":1},"solution":"RRDURRRDLDRLLDLULURURRDLL","teaches":["Use a normal box to trigger a remote same-group inertia box onto one swap floor.","The swap only works after the inertia box has finished sliding and another box occupies the paired swap floor."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," ","I1"," "," "," ","X1","#","#"],["#","#","#","#","#","#","#","#","#"],["#","P"," "," "," "," "," "," ","#"],["#"," ",".","B2"," "," ","B1","#","#"],["#"," "," ","X1"," ","."," "," ","#"],["#"," "," "," "," ","#"," ","#","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"10-03","title":"Quiet Transfer","titleZh":"静音中转","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"heavyBoxes":2,"muteTiles":1},"solution":"LLRDDRDDLLLDLLURDRUDLLLUUURRRDULLLDDRRDRRULLRRRRUULL","teaches":["Use the mute floor as a transfer point where a heavy box can briefly be pushed by hand.","Both echo groups share the same lower yard, so the second group has to stay useful while the muted heavy box is being released."],"map":[["#","#","#","#","#","#","#","#","#"],["#","#","#","#"," ","B1"," ","P","#"],["#","#"," ","#","#","#"," "," ","#"],["#"," "," "," ",".","M","H1"," ","#"],["#"," ","#","#"," ","#","#"," ","#"],["#"," ",".","H2"," "," ","B2"," ","#"],["#","."," "," "," "," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"10-04","title":"Weighted Return","titleZh":"重返","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":1,"heavyBoxes":1,"portalGroups":1},"solution":"DRRRUULURRRRURRDLLLLRDDDLLUULURRURDDD","teaches":["Use the normal box as a handle while the heavy box travels through the portal pair.","The normal box still has to finish a target, so it cannot be treated as a disposable remote control."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," ","#"," ","P","#"," ","#"],["#"," "," "," "," "," ","O1"," ","#"],["#"," "," ","B1","#"," ","#"," ","#"],["#"," "," "," ","#"," "," "," ","#"],["#","O1"," "," ","H1",".","#",".","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"10-05","title":"Split Drift","titleZh":"分流滑行","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"inertiaBoxes":1,"portalGroups":1},"solution":"ULDULLDLRRULDLRRRRRDRRULDLULLLLLRRRRRULDLLUR","teaches":["Use the portal pair and the same-group normal box to send the inertia box into its far lane.","The second group sits in the shared lane, so it has to be split off before the sliding group can finish cleanly."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," ","I1"," ","O1","#","#","#","#"],["#","#","#","#","#","#","#","#","#"],["#"," "," "," ","."," ","#"," ","#"],["#","O1","B1","B2","P"," "," ",".","#"],["#"," ","#",".","#"," "," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"10-06","title":"Silent Circuit","titleZh":"静音回路","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":3,"muteTiles":1,"portalGroups":1},"solution":"DLLDRURDULLULLLDLUUULLLDDRULURDRULULLULD","teaches":["Use the mute floor to hold part of the same group while the portal changes the route back into the circuit.","All three boxes share one echo group, so each push has to preserve the later portal return."],"map":[["#","#","#","#","#","#","#","#","#"],["#","."," "," "," ","#","#","#","#"],["#","O1","M"," "," ","."," ","P","#"],["#"," ",".","#"," "," "," "," ","#"],["#"," ","#","#"," "," ","B1"," ","#"],["#","B1","#","#"," ","B1","#","O1","#"],["#","#","#","#","#","#","#","#","#"]]}]},{"id":"final-echoes","title":"Final Echoes","titleZh":"最终回声","order":11,"unlock":{"standardCompletionsForNextChapter":0},"levels":[{"id":"11-01","title":"Split Exchange","titleZh":"分岔交换","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":3,"swapGroups":1,"portalGroups":1},"solution":"LLLUULLDRRDRRULDLUUULLRRRLLLRURDRRULDLLURRRDDRDLLLLULD","teaches":["Use the lower portal route to change which side can reach the swap pair.","Both groups have to stay mobile after the exchange, so the side box cannot be solved as an isolated step."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," ","#"," ","X1"," "," ",".","#"],["#"," ","O1"," "," "," "," ","#","#"],["#"," ","."," "," ","#"," "," ","#"],["#"," "," ","B2"," "," "," ","B1","#"],["#"," "," ","#"," "," "," ","P","#"],["#","#","#","#","#","#","#","#","#"],["#"," ","O1"," ","B1"," ","X1"," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"11-02","title":"Weighted Drift","titleZh":"重滑漂移","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":2,"inertiaBoxes":1,"heavyBoxes":2},"solution":"RRRRRUURRDULLLLULDDDRDLULLDRDRULURUURRRDDLLRRDUUULLLDDLDDRRULULLDRRUURU","teaches":["Use normal boxes as handles while heavy boxes and the inertia box move through different lanes.","The inertia box has to slide at the right time, but the heavy boxes still need their handles afterward."],"map":[["#","#","#","#","#","#","#","#","#","#"],["#"," ","H1"," ",".","#"," ","B1","#","#"],["#","#"," "," "," ","."," "," "," ","#"],["#"," ","#"," ","H2","#"," "," ","I1","#"],["#","P"," "," ","."," "," ","#"," ","#"],["#"," "," "," "," ","#","B2"," "," ","#"],["#","#"," "," "," ","#",".","#","#","#"],["#","#","#","#","#","#","#","#","#","#"]]},{"id":"11-03","title":"Silent Transit","titleZh":"静音转送","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":1,"heavyBoxes":2,"muteTiles":1,"portalGroups":1},"solution":"DRRDDDLUURULULLDRRRRLLLRRULLLLRDRRRRRDDURUDDDLL","teaches":["Use the portal pair to reposition the shared heavy group before committing to the mute floor.","A heavy box can be pushed directly only while it is on the mute floor, so the release has to preserve the remaining echo route."],"map":[["#","#","#","#","#","#","#","#","#"],["#","H1","P","#"," ","#","."," ","#"],["#"," ","O1"," "," "," "," ","M","#"],["#"," ","#"," "," ","O1"," "," ","#"],["#","#","#","#","H1","#"," "," ","#"],["#"," "," "," ","."," ","B1"," ","#"],["#"," "," ","#","#","#"," "," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"11-04","title":"Portal Current","titleZh":"传送流","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":2,"normalBoxes":3,"inertiaBoxes":2,"portalGroups":1},"solution":"DDLLULRRDDRRRRDRRULDULLULLDRRURDULUDRDLRRDDRRRRRURRRDULLLDLULL","teaches":["Use the portal pair to connect the isolated upper lane to the lower sliding route.","Both groups have inertia boxes, so the order of each slide has to leave the other group with a usable handle."],"map":[["#","#","#","#","#","#","#","#","#"],["#","B1"," ","B2","B1","#","#","#","#"],["#","O1","#","#","I2","#","#","#","#"],["#"," ","."," "," "," ","#","P","#"],["#"," "," "," ","I1"," ","O1"," ","#"],["#"," ","#"," ","#",".","."," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"11-05","title":"Crowded Voices","titleZh":"拥挤声部","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":3,"normalBoxes":6},"solution":"URRDRUULDLLDRURRDLLURUUURDLDDRRDULDLUURULDRDRDLULLDRLLL","teaches":["Return to the core echo rule in a compressed space where every group becomes a moving blocker.","The extra boxes are not decoys; each one has to shift to keep the small courtyard from locking up."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," "," ","#","B1","B3"," "," ","#"],["#","#"," ","#"," ","."," "," ","#"],["#"," "," ","#","#"," "," ","#","#"],["#","#","#"," "," "," ","B2","B2","#"],["#","."," ","P","B1"," ","."," ","#"],["#","#",".","B1","#","#","#"," ","#"],["#","#","#","#","#","#","#","#","#"]]},{"id":"11-06","title":"Weight Current","titleZh":"重流","type":"standard","humanSubjectiveRating":null,"mechanics":{"echoGroups":1,"normalBoxes":1,"inertiaBoxes":1,"heavyBoxes":2,"portalGroups":1},"solution":"ULLUDRUDLLURDRRDDDRRUUDLRUULLLLULUURRDDRRUULRDDLLUULURLRDDD","teaches":["Use the portal pair to connect the upper heavy box to the lower current.","One echo group controls normal, inertia, and heavy boxes at once, so every push has to preserve all three movement types."],"map":[["#","#","#","#","#","#","#","#","#"],["#"," ","H1","O1","#"," "," "," ","#"],["#"," ","."," "," "," "," ",".","#"],["#"," ","#"," ","#","P","#"," ","#"],["#",".","O1","I1"," "," "," ","H1","#"],["#"," "," "," ","#"," ","B1"," ","#"],["#","#","#","#","#","#","#","#","#"]]}]}]};window.chromaEchoConfig={"mode":"player","storageKey":"chroma-echo-saves-v3","legacyStorageKey":"chroma-echo-progress-v2","unlockAllLevels":false,"showDevInfo":false,"showCompletionDialog":false};function flattenLevels(campaign) {
+  return campaign.chapters.flatMap((chapter) =>
+    chapter.levels.map((level) => ({
+      ...level,
+      chapterId: chapter.id,
+      chapterTitle: chapter.title,
+      chapterTitleZh: chapter.titleZh,
+    })),
+  );
+}
+
+function findLevel(campaign, id) {
+  return flattenLevels(campaign).find((level) => level.id === id) ?? null;
+}
+
+function parseLevel(level) {
+  validateTokenMap(level);
+
+  const height = level.map.length;
+  const width = level.map[0].length;
+  const walls = new Set();
+  const goals = new Set();
+  const mutes = new Set();
+  const swaps = new Map();
+  const portals = new Map();
+  const boxes = [];
+  let player = null;
+
+  for (let y = 0; y < height; y += 1) {
+    const row = level.map[y];
+
+    for (let x = 0; x < width; x += 1) {
+      const tile = row[x] ?? " ";
+      const position = toPositionKey(x, y);
+
+      if (tile === "#") {
+        walls.add(position);
+      } else if (tile === ".") {
+        goals.add(position);
+      } else if (tile === "M") {
+        mutes.add(position);
+      } else if (isSwapToken(tile)) {
+        addGroupedPosition(swaps, tile.slice(1), { x, y, key: position });
+      } else if (isPortalToken(tile)) {
+        addGroupedPosition(portals, tile.slice(1), { x, y, key: position });
+      } else if (tile === "P") {
+        if (player) {
+          throw new Error(`Level ${level.id} has more than one player start.`);
+        }
+
+        player = { x, y };
+      } else if (isBoxToken(tile)) {
+        const box = parseBoxToken(tile);
+
+        boxes.push({
+          id: `${tile}-${boxes.length}`,
+          type: box.type,
+          group: box.group,
+          x,
+          y,
+        });
+      } else if (tile !== " ") {
+        throw new Error(`Level ${level.id} has unknown tile "${tile}".`);
+      }
+    }
+  }
+
+  if (!player) {
+    throw new Error(`Level ${level.id} has no player start.`);
+  }
+
+  validatePairGroups(level, swaps, "swap floor");
+  validatePairGroups(level, portals, "portal");
+  validatePortalAdjacency(level, portals);
+
+  const portalByPosition = buildGroupedPositionLookup(portals);
+
+  return {
+    id: level.id,
+    title: level.title,
+    titleZh: level.titleZh,
+    chapterId: level.chapterId,
+    chapterTitle: level.chapterTitle,
+    chapterTitleZh: level.chapterTitleZh,
+    humanSubjectiveRating: level.humanSubjectiveRating ?? null,
+    mechanics: level.mechanics ?? {},
+    solution: level.solution ?? null,
+    width,
+    height,
+    walls,
+    goals,
+    mutes,
+    swaps,
+    portals,
+    portalByPosition,
+    initialState: {
+      player,
+      boxes,
+      moves: 0,
+      pushes: 0,
+      swapLocks: {},
+    },
+  };
+}
+
+function cloneState(state) {
+  return {
+    player: { ...state.player },
+    boxes: state.boxes.map((box) => ({ ...box })),
+    moves: state.moves,
+    pushes: state.pushes,
+    swapLocks: { ...(state.swapLocks ?? {}) },
+  };
+}
+
+function toPositionKey(x, y) {
+  return `${x},${y}`;
+}
+
+function isBoxToken(tile) {
+  return /^[BHI][0-9]$/.test(tile);
+}
+
+const mechanicCountKeys = [
+  "echoGroups",
+  "normalBoxes",
+  "inertiaBoxes",
+  "heavyBoxes",
+  "muteTiles",
+  "swapGroups",
+  "portalGroups",
+];
+
+function countLevelMechanics(level) {
+  validateTokenMap(level);
+
+  const counts = {
+    echoGroups: 0,
+    normalBoxes: 0,
+    inertiaBoxes: 0,
+    heavyBoxes: 0,
+    muteTiles: 0,
+    swapGroups: 0,
+    portalGroups: 0,
+  };
+  const echoGroups = new Set();
+  const swapGroups = new Set();
+  const portalGroups = new Set();
+
+  for (const row of level.map) {
+    for (const tile of row) {
+      if (isBoxToken(tile)) {
+        echoGroups.add(tile.slice(1));
+
+        if (tile.startsWith("B")) counts.normalBoxes += 1;
+        if (tile.startsWith("I")) counts.inertiaBoxes += 1;
+        if (tile.startsWith("H")) counts.heavyBoxes += 1;
+      } else if (tile === "M") {
+        counts.muteTiles += 1;
+      } else if (isSwapToken(tile)) {
+        swapGroups.add(tile.slice(1));
+      } else if (isPortalToken(tile)) {
+        portalGroups.add(tile.slice(1));
+      }
+    }
+  }
+
+  counts.echoGroups = echoGroups.size;
+  counts.swapGroups = swapGroups.size;
+  counts.portalGroups = portalGroups.size;
+
+  return compactMechanicCounts(counts);
+}
+
+function normalizeMechanicCounts(mechanics = {}) {
+  const counts = {};
+
+  for (const key of mechanicCountKeys) {
+    const value = mechanics[key] ?? 0;
+
+    if (value > 0) {
+      counts[key] = value;
+    }
+  }
+
+  return counts;
+}
+
+function getMechanicFamilies(mechanics = {}) {
+  const counts = normalizeMechanicCounts(mechanics);
+  const families = [];
+
+  if (
+    (counts.normalBoxes ?? 0) +
+      (counts.inertiaBoxes ?? 0) +
+      (counts.heavyBoxes ?? 0) >
+    0
+  ) {
+    families.push("echo");
+  }
+
+  if ((counts.echoGroups ?? 0) > 1) families.push("multipleGroups");
+  if ((counts.muteTiles ?? 0) > 0) families.push("mute");
+  if ((counts.inertiaBoxes ?? 0) > 0) families.push("inertia");
+  if ((counts.heavyBoxes ?? 0) > 0) families.push("heavy");
+  if ((counts.swapGroups ?? 0) > 0) families.push("swap");
+  if ((counts.portalGroups ?? 0) > 0) families.push("portal");
+
+  return families;
+}
+
+function compactMechanicCounts(counts) {
+  return normalizeMechanicCounts(counts);
+}
+
+function parseBoxToken(tile) {
+  const typeByPrefix = {
+    B: "normal",
+    H: "heavy",
+    I: "inertia",
+  };
+
+  return {
+    type: typeByPrefix[tile[0]],
+    group: tile.slice(1),
+  };
+}
+
+function isSwapToken(tile) {
+  return /^X[0-9]$/.test(tile);
+}
+
+function isPortalToken(tile) {
+  return /^O[0-9]$/.test(tile);
+}
+
+function addGroupedPosition(groups, group, position) {
+  const positions = groups.get(group) ?? [];
+
+  positions.push(position);
+  groups.set(group, positions);
+}
+
+function validatePairGroups(level, groups, label) {
+  for (const [group, positions] of groups) {
+    if (positions.length !== 2) {
+      throw new Error(
+        `Level ${level.id} ${label} group ${group} must contain exactly two tiles.`,
+      );
+    }
+  }
+}
+
+function buildGroupedPositionLookup(groups) {
+  const lookup = new Map();
+
+  for (const [group, positions] of groups) {
+    for (const position of positions) {
+      lookup.set(position.key, group);
+    }
+  }
+
+  return lookup;
+}
+
+function validatePortalAdjacency(level, portals) {
+  const portalPositions = [...portals.values()].flat();
+
+  for (let index = 0; index < portalPositions.length; index += 1) {
+    const position = portalPositions[index];
+
+    for (let otherIndex = index + 1; otherIndex < portalPositions.length; otherIndex += 1) {
+      const other = portalPositions[otherIndex];
+      const distance = Math.abs(position.x - other.x) + Math.abs(position.y - other.y);
+
+      if (distance === 1) {
+        throw new Error(
+          `Level ${level.id} portal tiles cannot be adjacent.`,
+        );
+      }
+    }
+  }
+}
+
+function validateTokenMap(level) {
+  if (!Array.isArray(level.map) || level.map.length === 0) {
+    throw new Error(`Level ${level.id} needs a non-empty token map.`);
+  }
+
+  if (!level.map.every((row) => Array.isArray(row))) {
+    throw new Error(
+      `Level ${level.id} map must be a two-dimensional token array.`,
+    );
+  }
+
+  const width = level.map[0].length;
+
+  if (width === 0) {
+    throw new Error(`Level ${level.id} map rows cannot be empty.`);
+  }
+
+  for (let y = 0; y < level.map.length; y += 1) {
+    const row = level.map[y];
+
+    if (row.length !== width) {
+      throw new Error(
+        `Level ${level.id} map row ${y + 1} has width ${row.length}; expected ${width}.`,
+      );
+    }
+
+    for (const tile of row) {
+      if (typeof tile !== "string" || tile.length === 0) {
+        throw new Error(`Level ${level.id} map contains an invalid token.`);
+      }
+    }
+  }
+}
+
+const directions = {
+  up: { dx: 0, dy: -1 },
+  down: { dx: 0, dy: 1 },
+  left: { dx: -1, dy: 0 },
+  right: { dx: 1, dy: 0 },
+};
+
+function applyMove(level, state, directionName) {
+  const direction = directions[directionName];
+
+  if (!direction) {
+    throw new Error(`Unknown direction "${directionName}".`);
+  }
+
+  const target = getMovementTarget(level, state.player, direction);
+
+  if (isWall(level, target.x, target.y)) {
+    return { moved: false, pushed: false, state };
+  }
+
+  const pushedBoxIndex = getBoxIndexAt(state, target.x, target.y, level);
+
+  if (pushedBoxIndex === -1) {
+    const nextState = cloneState(state);
+    placeEntity(nextState.player, target);
+    nextState.moves += 1;
+    resolveSwapFloors(level, nextState);
+
+    return { moved: true, pushed: false, state: nextState };
+  }
+
+  if (isMuted(level, state.boxes[pushedBoxIndex])) {
+    return applyDirectMutedPush(level, state, pushedBoxIndex, direction, target);
+  }
+
+  if (state.boxes[pushedBoxIndex].type === "heavy") {
+    return { moved: false, pushed: false, state };
+  }
+
+  const commandBoxIndexes = getActiveGroupBoxIndexes(
+    level,
+    state,
+    state.boxes[pushedBoxIndex].group,
+  );
+  const movementPlan = createMovementPlan(
+    level,
+    state,
+    direction,
+    target,
+    commandBoxIndexes,
+    pushedBoxIndex,
+  );
+
+  if (!movementPlan.has(pushedBoxIndex)) {
+    return { moved: false, pushed: false, state };
+  }
+
+  const nextState = cloneState(state);
+  nextState.player = target;
+  nextState.moves += 1;
+  nextState.pushes += 1;
+
+  for (const [boxIndex, position] of movementPlan) {
+    placeEntity(nextState.boxes[boxIndex], position);
+  }
+
+  resolveSwapFloors(level, nextState);
+
+  return { moved: true, pushed: true, state: nextState };
+}
+
+function isSolved(level, state) {
+  for (const goal of level.goals) {
+    const [x, y] = goal.split(",").map(Number);
+
+    if (getBoxIndexAt(state, x, y, level) === -1) return false;
+  }
+
+  return true;
+}
+
+function getBoxIndexAt(state, x, y, level = null) {
+  return state.boxes.findIndex((box) =>
+    entityOccupiesPosition(level, box, x, y),
+  );
+}
+
+function applyDirectMutedPush(level, state, boxIndex, direction, playerTarget) {
+  const box = state.boxes[boxIndex];
+  const target = getMovementTarget(level, box, direction);
+
+  if (isWall(level, target.x, target.y)) {
+    return { moved: false, pushed: false, state };
+  }
+
+  if (
+    isPlayerAt(level, state.player, target.x, target.y) ||
+    getBoxIndexAt(state, target.x, target.y, level) !== -1
+  ) {
+    return { moved: false, pushed: false, state };
+  }
+
+  const nextState = cloneState(state);
+  placeEntity(nextState.player, playerTarget);
+  placeEntity(nextState.boxes[boxIndex], target);
+  nextState.moves += 1;
+  nextState.pushes += 1;
+  resolveSwapFloors(level, nextState);
+
+  return { moved: true, pushed: true, state: nextState };
+}
+
+function getActiveGroupBoxIndexes(level, state, group) {
+  return state.boxes
+    .map((box, index) =>
+      box.group === group && !isMuted(level, box) ? index : -1,
+    )
+    .filter((index) => index !== -1);
+}
+
+function createMovementPlan(
+  level,
+  state,
+  direction,
+  playerTarget,
+  commandBoxIndexes,
+  pushedBoxIndex,
+) {
+  const commandBoxIndexSet = new Set(commandBoxIndexes);
+  const initialBoxPositions = buildBoxPositionMap(level, state);
+  const plannedPositions = new Map();
+  const planningIndexes = new Set();
+
+  const planMove = (boxIndex) => {
+    if (plannedPositions.has(boxIndex)) return true;
+    if (planningIndexes.has(boxIndex)) return false;
+
+    const box = state.boxes[boxIndex];
+
+    if (isMuted(level, box)) return false;
+    if (box.type === "heavy" && !canMoveHeavyBox(boxIndex)) return false;
+
+    planningIndexes.add(boxIndex);
+
+    const finalPosition =
+      box.type === "inertia"
+        ? planInertiaBoxMove(boxIndex)
+        : planNormalBoxMove(boxIndex);
+
+    planningIndexes.delete(boxIndex);
+
+    if (!finalPosition) {
+      return false;
+    }
+
+    plannedPositions.set(boxIndex, finalPosition);
+    return true;
+  };
+
+  const canMoveHeavyBox = (boxIndex) =>
+    commandBoxIndexSet.has(boxIndex) && boxIndex !== pushedBoxIndex;
+
+  const planNormalBoxMove = (boxIndex) => {
+    const box = state.boxes[boxIndex];
+    const target = getMovementTarget(level, box, direction);
+
+    if (isWall(level, target.x, target.y)) {
+      return null;
+    }
+
+    if (isPlayerAt(level, playerTarget, target.x, target.y)) {
+      return null;
+    }
+
+    const blockingBoxIndex = initialBoxPositions.get(
+      toPositionKey(target.x, target.y),
+    );
+
+    if (
+      blockingBoxIndex !== undefined &&
+      blockingBoxIndex !== boxIndex &&
+      !doesBoxLeaveCell(blockingBoxIndex, target)
+    ) {
+      if (!planMove(blockingBoxIndex)) {
+        return null;
+      }
+
+      if (!doesBoxLeaveCell(blockingBoxIndex, target)) {
+        return null;
+      }
+    }
+
+    if (getPlannedBoxIndexAt(target, boxIndex) !== -1) {
+      return null;
+    }
+
+    return target;
+  };
+
+  const planInertiaBoxMove = (boxIndex) => {
+    const box = state.boxes[boxIndex];
+    let current = getEntityPlacement(box);
+    let moved = false;
+
+    while (true) {
+      const target = getMovementTarget(level, current, direction);
+
+      if (isWall(level, target.x, target.y)) {
+        break;
+      }
+
+      if (isPlayerAt(level, playerTarget, target.x, target.y)) {
+        break;
+      }
+
+      if (getPlannedBoxIndexAt(target, boxIndex) !== -1) {
+        break;
+      }
+
+      const blockingBoxIndex = initialBoxPositions.get(
+        toPositionKey(target.x, target.y),
+      );
+
+      if (
+        blockingBoxIndex !== undefined &&
+        blockingBoxIndex !== boxIndex &&
+        !doesBoxLeaveCell(blockingBoxIndex, target)
+      ) {
+        if (!commandBoxIndexSet.has(blockingBoxIndex)) {
+          break;
+        }
+
+        planMove(blockingBoxIndex);
+
+        if (!doesBoxLeaveCell(blockingBoxIndex, target)) {
+          break;
+        }
+
+        if (getPlannedBoxIndexAt(target, boxIndex) !== -1) {
+          break;
+        }
+      }
+
+      current = target;
+      moved = true;
+
+      if (isMutePosition(level, current)) {
+        break;
+      }
+    }
+
+    return moved ? current : null;
+  };
+
+  const doesBoxLeaveCell = (boxIndex, cell) => {
+    const plannedPosition = plannedPositions.get(boxIndex);
+
+    if (!plannedPosition) {
+      return false;
+    }
+
+    return !entityOccupiesPosition(level, plannedPosition, cell.x, cell.y);
+  };
+
+  const getPlannedBoxIndexAt = (cell, ignoredBoxIndex) => {
+    for (const [boxIndex, position] of plannedPositions) {
+      if (boxIndex === ignoredBoxIndex) continue;
+      if (entityOccupiesPosition(level, position, cell.x, cell.y)) {
+        return boxIndex;
+      }
+    }
+
+    return -1;
+  };
+
+  planMove(pushedBoxIndex);
+
+  for (const boxIndex of [...commandBoxIndexSet].sort((left, right) =>
+    compareFrontToBack(state.boxes[left], state.boxes[right], direction),
+  )) {
+    if (!plannedPositions.has(boxIndex)) {
+      planMove(boxIndex);
+    }
+  }
+
+  return plannedPositions;
+}
+
+function compareFrontToBack(leftBox, rightBox, direction) {
+  const leftProjection = leftBox.x * direction.dx + leftBox.y * direction.dy;
+  const rightProjection = rightBox.x * direction.dx + rightBox.y * direction.dy;
+
+  return rightProjection - leftProjection;
+}
+
+function getMovementTarget(level, entity, direction) {
+  const source = getMovementSource(level, entity);
+  const target = {
+    x: source.x + direction.dx,
+    y: source.y + direction.dy,
+  };
+  const portalGroup = getPortalGroupAt(level, target);
+
+  if (!portalGroup) {
+    return target;
+  }
+
+  return {
+    ...target,
+    portalGroup,
+    portalEntryKey: toPositionKey(target.x, target.y),
+  };
+}
+
+function getMovementSource(level, entity) {
+  if (!entity.portalGroup) {
+    return { x: entity.x, y: entity.y };
+  }
+
+  const positions = level.portals.get(entity.portalGroup) ?? [];
+  const exit = positions.find(
+    (position) => position.key !== entity.portalEntryKey,
+  );
+
+  return exit ? { x: exit.x, y: exit.y } : { x: entity.x, y: entity.y };
+}
+
+function getEntityPlacement(entity) {
+  const placement = { x: entity.x, y: entity.y };
+
+  if (entity.portalGroup) {
+    placement.portalGroup = entity.portalGroup;
+    placement.portalEntryKey = entity.portalEntryKey;
+  }
+
+  return placement;
+}
+
+function placeEntity(entity, position) {
+  entity.x = position.x;
+  entity.y = position.y;
+
+  if (position.portalGroup) {
+    entity.portalGroup = position.portalGroup;
+    entity.portalEntryKey = position.portalEntryKey;
+    return;
+  }
+
+  delete entity.portalGroup;
+  delete entity.portalEntryKey;
+}
+
+function buildBoxPositionMap(level, state) {
+  const positions = new Map();
+
+  state.boxes.forEach((box, index) => {
+    for (const key of getEntityPositionKeys(level, box)) {
+      positions.set(key, index);
+    }
+  });
+
+  return positions;
+}
+
+function entityOccupiesPosition(level, entity, x, y) {
+  return getEntityPositionKeys(level, entity).includes(toPositionKey(x, y));
+}
+
+function getEntityPositionKeys(level, entity) {
+  if (!level || !entity.portalGroup) {
+    return [toPositionKey(entity.x, entity.y)];
+  }
+
+  const positions = level.portals.get(entity.portalGroup);
+
+  if (!positions) {
+    return [toPositionKey(entity.x, entity.y)];
+  }
+
+  return positions.map((position) => position.key);
+}
+
+function isPlayerAt(level, player, x, y) {
+  return entityOccupiesPosition(level, player, x, y);
+}
+
+function getPortalGroupAt(level, position) {
+  return level.portalByPosition?.get(toPositionKey(position.x, position.y)) ?? null;
+}
+
+function isWall(level, x, y) {
+  if (x < 0 || y < 0 || x >= level.width || y >= level.height) {
+    return true;
+  }
+
+  return level.walls.has(toPositionKey(x, y));
+}
+
+function isMuted(level, box) {
+  return getEntityPositionKeys(level, box).some((key) => level.mutes.has(key));
+}
+
+function isMutePosition(level, position) {
+  return level.mutes.has(toPositionKey(position.x, position.y));
+}
+
+function resolveSwapFloors(level, state) {
+  if (!level.swaps || level.swaps.size === 0) {
+    return;
+  }
+
+  const nextLocks = {};
+
+  for (const [group, positions] of level.swaps) {
+    const occupyingIndexes = positions
+      .map((position) => getBoxIndexAt(state, position.x, position.y, level))
+      .filter((boxIndex) => boxIndex !== -1);
+
+    if (occupyingIndexes.length !== 2) {
+      continue;
+    }
+
+    const pairKey = occupyingIndexes
+      .map((boxIndex) => state.boxes[boxIndex].id)
+      .sort()
+      .join("+");
+
+    if ((state.swapLocks ?? {})[group] === pairKey) {
+      nextLocks[group] = pairKey;
+      continue;
+    }
+
+    const [firstIndex, secondIndex] = occupyingIndexes;
+    const firstGroup = state.boxes[firstIndex].group;
+
+    state.boxes[firstIndex].group = state.boxes[secondIndex].group;
+    state.boxes[secondIndex].group = firstGroup;
+    nextLocks[group] = pairKey;
+  }
+
+  state.swapLocks = nextLocks;
+}
+
+const levelTypes = {
+  required: "required",
+  standard: "standard",
+  challenge: "challenge",
+};
+
+function isChapterUnlocked(campaign, chapterId, progress = {}) {
+  const chapters = getOrderedChapters(campaign);
+  const chapterIndex = chapters.findIndex((chapter) => chapter.id === chapterId);
+
+  if (chapterIndex === -1) {
+    return false;
+  }
+
+  if (chapterIndex === 0) {
+    return true;
+  }
+
+  const completedLevelIds = getCompletedLevelIds(progress);
+
+  return chapters
+    .slice(0, chapterIndex)
+    .every((chapter) => isChapterGateSatisfied(chapter, completedLevelIds));
+}
+
+function isLevelUnlocked(campaign, levelId, progress = {}) {
+  const entry = findLevelEntry(campaign, levelId);
+
+  if (!entry) {
+    return false;
+  }
+
+  const { chapter, level } = entry;
+
+  if (!isChapterUnlocked(campaign, chapter.id, progress)) {
+    return false;
+  }
+
+  const completedLevelIds = getCompletedLevelIds(progress);
+  const type = getLevelType(level);
+  const requiredLevels = getLevelsByType(chapter, levelTypes.required);
+
+  if (type === levelTypes.required) {
+    const requiredIndex = requiredLevels.findIndex((item) => item.id === level.id);
+    const previousRequiredLevels = requiredLevels.slice(0, requiredIndex);
+
+    return previousRequiredLevels.every((item) => completedLevelIds.has(item.id));
+  }
+
+  return requiredLevels.every((item) => completedLevelIds.has(item.id));
+}
+
+function getUnlockedLevelIds(campaign, progress = {}) {
+  return flattenLevels(campaign)
+    .filter((level) => isLevelUnlocked(campaign, level.id, progress))
+    .map((level) => level.id);
+}
+
+function getChapterProgress(campaign, chapterId, progress = {}) {
+  const chapter = campaign.chapters.find((item) => item.id === chapterId);
+
+  if (!chapter) {
+    return null;
+  }
+
+  const completedLevelIds = getCompletedLevelIds(progress);
+  const requiredLevels = getLevelsByType(chapter, levelTypes.required);
+  const standardLevels = getLevelsByType(chapter, levelTypes.standard);
+  const challengeLevels = getLevelsByType(chapter, levelTypes.challenge);
+  const standardCompletions = countCompleted(standardLevels, completedLevelIds);
+  const standardCompletionsForNextChapter =
+    chapter.unlock?.standardCompletionsForNextChapter ?? 0;
+
+  return {
+    chapterId: chapter.id,
+    required: {
+      total: requiredLevels.length,
+      completed: countCompleted(requiredLevels, completedLevelIds),
+      complete: requiredLevels.every((level) => completedLevelIds.has(level.id)),
+    },
+    standard: {
+      total: standardLevels.length,
+      completed: standardCompletions,
+      requiredForNextChapter: standardCompletionsForNextChapter,
+      completeEnoughForNextChapter:
+        standardCompletions >= standardCompletionsForNextChapter,
+    },
+    challenge: {
+      total: challengeLevels.length,
+      completed: countCompleted(challengeLevels, completedLevelIds),
+    },
+    unlocksNextChapter: isChapterGateSatisfied(chapter, completedLevelIds),
+  };
+}
+
+function getCompletedLevelIds(progress = {}) {
+  if (progress instanceof Set) {
+    return new Set(progress);
+  }
+
+  if (Array.isArray(progress)) {
+    return new Set(progress);
+  }
+
+  if (Array.isArray(progress.completedLevelIds)) {
+    return new Set(progress.completedLevelIds);
+  }
+
+  if (Array.isArray(progress.completed)) {
+    return new Set(progress.completed);
+  }
+
+  if (progress.completed && typeof progress.completed === "object") {
+    return new Set(Object.keys(progress.completed));
+  }
+
+  return new Set();
+}
+
+function isChapterGateSatisfied(chapter, completedLevelIds) {
+  const requiredLevels = getLevelsByType(chapter, levelTypes.required);
+  const standardLevels = getLevelsByType(chapter, levelTypes.standard);
+  const standardCompletionsForNextChapter =
+    chapter.unlock?.standardCompletionsForNextChapter ?? 0;
+
+  return (
+    requiredLevels.every((level) => completedLevelIds.has(level.id)) &&
+    countCompleted(standardLevels, completedLevelIds) >=
+      standardCompletionsForNextChapter
+  );
+}
+
+function findLevelEntry(campaign, levelId) {
+  for (const chapter of campaign.chapters) {
+    const level = chapter.levels.find((item) => item.id === levelId);
+
+    if (level) {
+      return { chapter, level };
+    }
+  }
+
+  return null;
+}
+
+function getOrderedChapters(campaign) {
+  return [...campaign.chapters].sort((left, right) => {
+    const leftOrder = left.order ?? 0;
+    const rightOrder = right.order ?? 0;
+
+    return leftOrder - rightOrder;
+  });
+}
+
+function getLevelsByType(chapter, type) {
+  return chapter.levels.filter((level) => getLevelType(level) === type);
+}
+
+function getLevelType(level) {
+  return level.type ?? levelTypes.standard;
+}
+
+function countCompleted(levels, completedLevelIds) {
+  return levels.filter((level) => completedLevelIds.has(level.id)).length;
+}
+const config = window.chromaEchoConfig ?? {
+  mode: "player",
+  storageKey: "chroma-echo-saves-v3",
+  legacyStorageKey: "chroma-echo-progress-v2",
+  unlockAllLevels: false,
+  showDevInfo: false,
+  showCompletionDialog: false,
+};
+
+const isPlayerMode = config.mode === "player";
+const maxSaveSlots = 10;
+const boxSlideAnimationMs = 140;
+const playerCompletionReturnDelayMs = boxSlideAnimationMs + 220;
+const saveSlotIds = Array.from({ length: maxSaveSlots }, (_, index) => `slot-${index + 1}`);
+const viewNames = ["start", "saves", "settings", "chapter-map", "chapter-hub", "level"];
+const chapterMapLayout = {
+  width: 9,
+  height: 7,
+  playerStart: { x: 0, y: 1 },
+  finalePosition: { x: 7, y: 5 },
+  positions: [
+    { order: 1, x: 1, y: 1 },
+    { order: 2, x: 3, y: 1 },
+    { order: 3, x: 5, y: 1 },
+    { order: 4, x: 7, y: 1 },
+    { order: 5, x: 1, y: 3 },
+    { order: 6, x: 3, y: 3 },
+    { order: 7, x: 5, y: 3 },
+    { order: 8, x: 7, y: 3 },
+    { order: 9, x: 1, y: 5 },
+    { order: 10, x: 3, y: 5 },
+    { order: 11, x: 5, y: 5 },
+  ],
+};
+const chapterHubLayout = {
+  width: 11,
+  height: 7,
+  playerStart: { x: 0, y: 1 },
+  levelPositions: [
+    { x: 1, y: 1 },
+    { x: 3, y: 1 },
+    { x: 5, y: 1 },
+    { x: 7, y: 1 },
+    { x: 9, y: 1 },
+    { x: 1, y: 3 },
+    { x: 3, y: 3 },
+    { x: 5, y: 3 },
+    { x: 7, y: 3 },
+    { x: 9, y: 3 },
+    { x: 1, y: 5 },
+    { x: 3, y: 5 },
+    { x: 5, y: 5 },
+    { x: 7, y: 5 },
+  ],
+  challengePositions: [
+    { x: 9, y: 1 },
+    { x: 9, y: 3 },
+  ],
+  nextChapterPosition: { x: 9, y: 5 },
+};
+
+const translations = {
+  en: {
+    back: "Back",
+    challengePrefix: "C",
+    chapterLabel: "Chapter",
+    chapterMapTitle: "Chapters",
+    completed: "Done",
+    delete: "Delete",
+    deleteConfirm: "Delete this save?",
+    emptySlot: "New Save",
+    language: "Language",
+    loadSave: "Load Save",
+    locked: "Locked",
+    missingChapter: "Coming Soon",
+    noSaveName: "Save",
+    openSettings: "Settings",
+    play: "Play",
+    ready: "Ready.",
+    rename: "Rename",
+    renamePrompt: "Save name",
+    reset: "Reset",
+    resetConfirm: "Reset this save?",
+    restart: "Restart",
+    saveTitle: "Saves",
+    select: "Select",
+    settingsTitle: "Settings",
+    startGame: "Start Game",
+    standardGate: "Standard",
+    undo: "Undo",
+    finale: "Finale",
+    finaleComplete: "Chroma Echo Complete",
+    gameTitle: "Chroma Echo",
+  },
+  zh: {
+    back: "返回",
+    challengePrefix: "C",
+    chapterLabel: "章节",
+    chapterMapTitle: "章节",
+    completed: "完成",
+    delete: "删除",
+    deleteConfirm: "删除这个存档？",
+    emptySlot: "新存档",
+    language: "语言",
+    loadSave: "加载存档",
+    locked: "未解锁",
+    missingChapter: "未开放",
+    noSaveName: "存档",
+    openSettings: "设置",
+    play: "进入",
+    ready: "准备。",
+    rename: "改名",
+    renamePrompt: "存档名称",
+    reset: "重置",
+    resetConfirm: "重置这个存档？",
+    restart: "重开",
+    saveTitle: "存档",
+    select: "选择",
+    settingsTitle: "设置",
+    startGame: "开始游戏",
+    standardGate: "普通关",
+    undo: "撤销",
+    finale: "通关",
+    finaleComplete: "色彩回声 通关",
+    gameTitle: "色彩回声",
+  },
+};
+
+const groupPalettes = {
+  1: {
+    box: "#f2c94c",
+    floor: "#fff1b8",
+    ink: "#7a4f00",
+  },
+  2: {
+    box: "#2f80ed",
+    floor: "#d9eaff",
+    ink: "#0f4f99",
+  },
+  3: {
+    box: "#27ae60",
+    floor: "#d9f3e4",
+    ink: "#126236",
+  },
+  4: {
+    box: "#eb5757",
+    floor: "#ffdede",
+    ink: "#9d2222",
+  },
+};
+const mechanismGroupPalettes = {
+  2: {
+    idle: "rgba(12, 148, 169, 0.42)",
+    occupied: "rgba(34, 211, 238, 0.9)",
+  },
+  3: {
+    idle: "rgba(124, 58, 237, 0.42)",
+    occupied: "rgba(167, 139, 250, 0.92)",
+  },
+  4: {
+    idle: "rgba(219, 39, 119, 0.42)",
+    occupied: "rgba(244, 114, 182, 0.92)",
+  },
+};
+const keyDirections = {
+  ArrowUp: "up",
+  ArrowDown: "down",
+  ArrowLeft: "left",
+  ArrowRight: "right",
+};
+const directionVectors = {
+  up: { x: 0, y: -1 },
+  down: { x: 0, y: 1 },
+  left: { x: -1, y: 0 },
+  right: { x: 1, y: 0 },
+};
+
+let saveStore = isPlayerMode ? loadSaveStore() : null;
+let activeSave = null;
+let progress = isPlayerMode ? null : loadDevProgress();
+let activeView = isPlayerMode ? "start" : "level";
+let activeChapterId = null;
+let navPlayer = { ...chapterMapLayout.playerStart };
+let activeLevelData = null;
+let activeLevel = null;
+let currentState = null;
+let history = [];
+let statusMessage = "";
+let startSelectionIndex = 0;
+let saveSelectionIndex = 0;
+let saveActionIndex = 0;
+let settingsSelectionIndex = 0;
+let pendingBoxAnimations = new Map();
+let completionReturnTimer = null;
+let finaleAnimationTimer = null;
+let collapsedDevChapterIds = new Set();
+let devChapterCollapseInitialized = false;
+
+const elements = {
+  app: document.querySelector("#app"),
+  board: document.querySelector("#board"),
+  chapterList: document.querySelector("#chapter-list"),
+  closeMenu: document.querySelector("#close-menu"),
+  completeDialog: document.querySelector("#complete-dialog"),
+  completeLevels: document.querySelector("#complete-levels"),
+  completeNext: document.querySelector("#complete-next"),
+  completeReplay: document.querySelector("#complete-replay"),
+  actionHints: document.querySelector("#action-hints"),
+  levelMenu: document.querySelector("#level-menu"),
+  levelMeta: document.querySelector("#level-meta"),
+  levelTitle: document.querySelector("#level-title"),
+  moveHints: document.querySelector("#move-hints"),
+  moves: document.querySelector("#moves"),
+  next: document.querySelector("#next"),
+  playArea: document.querySelector(".play-area"),
+  previous: document.querySelector("#previous"),
+  pushes: document.querySelector("#pushes"),
+  resetProgress: document.querySelector("#reset-progress"),
+  restart: document.querySelector("#restart"),
+  saveList: document.querySelector("#save-list"),
+  saveScreen: document.querySelector("#save-screen"),
+  saveTitle: document.querySelector("#save-title"),
+  screenActionHints: document.querySelector("#screen-action-hints"),
+  screenKeyHints: document.querySelector("#screen-key-hints"),
+  screenMoveHints: document.querySelector("#screen-move-hints"),
+  settingsOptions: document.querySelector("#settings-options"),
+  settingsScreen: document.querySelector("#settings-screen"),
+  settingsTitle: document.querySelector("#settings-title"),
+  startOptions: document.querySelector("#start-options"),
+  startScreen: document.querySelector("#start-screen"),
+  startTitle: document.querySelector("#start-title"),
+  status: document.querySelector("#status"),
+  undo: document.querySelector("#undo"),
+};
+
+startApp();
+
+function startApp() {
+  elements.app.classList.add(`mode-${config.mode}`);
+  bindInput();
+
+  if (!isPlayerMode) {
+    loadLevel(chooseInitialLevelId());
+  }
+
+  render();
+}
+
+function bindInput() {
+  window.addEventListener("keydown", (event) => {
+    if (isPlayerMode) {
+      handlePlayerKeydown(event);
+      return;
+    }
+
+    handleDevKeydown(event);
+  });
+
+  document.querySelectorAll("[data-move]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!isPlayerMode || activeView === "level") {
+        move(button.dataset.move);
+      }
+    });
+  });
+
+  elements.undo.addEventListener("click", undo);
+  elements.restart.addEventListener("click", restartLevel);
+  elements.previous.addEventListener("click", () => stepLevel(-1));
+  elements.next.addEventListener("click", () => stepLevel(1));
+  elements.levelMenu?.addEventListener("click", () => {
+    if (isPlayerMode) {
+      goBack();
+    } else {
+      openLevelMenu();
+    }
+  });
+  elements.closeMenu.addEventListener("click", closeLevelMenu);
+  elements.completeNext.addEventListener("click", () => {
+    hideCompleteDialog();
+    stepLevel(1);
+  });
+  elements.completeReplay.addEventListener("click", () => {
+    hideCompleteDialog();
+    restartLevel();
+  });
+  elements.completeLevels.addEventListener("click", () => {
+    hideCompleteDialog();
+    openLevelMenu();
+  });
+  elements.resetProgress.addEventListener("click", () => {
+    if (isPlayerMode) return;
+    progress = createDevProgress();
+    saveDevProgress();
+    loadLevel(chooseInitialLevelId());
+    statusMessage = "Progress reset.";
+    closeLevelMenu();
+    render();
+  });
+
+  if (isPlayerMode) {
+    renderPlayerScreens();
+  }
+}
+
+function handlePlayerKeydown(event) {
+  if (finaleAnimationTimer) {
+    event.preventDefault();
+    return;
+  }
+
+  if (activeView === "start" || activeView === "saves" || activeView === "settings") {
+    handleScreenKeydown(event);
+    return;
+  }
+
+  if (event.key === "Escape" || event.key === "q" || event.key === "Q") {
+    event.preventDefault();
+    goBack();
+    return;
+  }
+
+  if (activeView === "level") {
+    if (event.key === "z" || event.key === "Z") {
+      event.preventDefault();
+      undo();
+      return;
+    }
+
+    if (event.key === "r" || event.key === "R") {
+      event.preventDefault();
+      restartLevel();
+      return;
+    }
+  }
+
+  const direction = keyDirections[event.key];
+
+  if (!direction) return;
+
+  event.preventDefault();
+
+  if (activeView === "chapter-map" || activeView === "chapter-hub") {
+    moveNavigation(direction);
+  } else if (activeView === "level") {
+    move(direction);
+  }
+}
+
+function handleScreenKeydown(event) {
+  if (event.key === "Escape" || event.key === "q" || event.key === "Q") {
+    if (activeView !== "start") {
+      event.preventDefault();
+      showScreen("start");
+    }
+    return;
+  }
+
+  if (activeView === "start") {
+    handleStartKeydown(event);
+  } else if (activeView === "saves") {
+    handleSavesKeydown(event);
+  } else if (activeView === "settings") {
+    handleSettingsKeydown(event);
+  }
+}
+
+function handleStartKeydown(event) {
+  const actions = getStartActions();
+
+  if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+    event.preventDefault();
+    const delta = event.key === "ArrowUp" ? -1 : 1;
+    startSelectionIndex = wrapIndex(startSelectionIndex + delta, actions.length);
+    render();
+    return;
+  }
+
+  if (isConfirmKey(event)) {
+    event.preventDefault();
+    actions[startSelectionIndex].run();
+  }
+}
+
+function handleSavesKeydown(event) {
+  if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+    event.preventDefault();
+    const delta = event.key === "ArrowUp" ? -1 : 1;
+    saveSelectionIndex = wrapIndex(saveSelectionIndex + delta, saveSlotIds.length);
+    saveActionIndex = 0;
+    render();
+    return;
+  }
+
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    const actions = getSaveActionsForSlot(saveSlotIds[saveSelectionIndex]);
+    const delta = event.key === "ArrowLeft" ? -1 : 1;
+    saveActionIndex = wrapIndex(saveActionIndex + delta, actions.length);
+    render();
+    return;
+  }
+
+  if (isConfirmKey(event)) {
+    event.preventDefault();
+    const actions = getSaveActionsForSlot(saveSlotIds[saveSelectionIndex]);
+    actions[saveActionIndex]?.run();
+  }
+}
+
+function handleSettingsKeydown(event) {
+  const options = getSettingsOptions();
+
+  if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+    event.preventDefault();
+    const delta = event.key === "ArrowUp" ? -1 : 1;
+    settingsSelectionIndex = wrapIndex(settingsSelectionIndex + delta, options.length);
+    render();
+    return;
+  }
+
+  if (isConfirmKey(event)) {
+    event.preventDefault();
+    options[settingsSelectionIndex].run();
+  }
+}
+
+function handleDevKeydown(event) {
+  if (isMenuOpen() && event.key === "Escape") {
+    event.preventDefault();
+    closeLevelMenu();
+    return;
+  }
+
+  if (isCompleteDialogOpen()) {
+    if (event.key === "Escape") {
+      hideCompleteDialog();
+    }
+
+    return;
+  }
+
+  if (event.key === "z" || event.key === "Z") {
+    event.preventDefault();
+    undo();
+    return;
+  }
+
+  if (event.key === "r" || event.key === "R") {
+    event.preventDefault();
+    restartLevel();
+    return;
+  }
+
+  const direction = keyDirections[event.key];
+
+  if (!direction || isMenuOpen()) return;
+
+  event.preventDefault();
+  move(direction);
+}
+
+function startGameFromLastSave() {
+  const slot = getLastSaveSlot() ?? createAndStoreSaveSlot();
+  if (!slot) return;
+
+  selectSaveSlot(slot.id);
+  enterSavedLocation();
+}
+
+function getStartActions() {
+  return [
+    {
+      label: t("startGame"),
+      run: startGameFromLastSave,
+    },
+    {
+      label: t("loadSave"),
+      run: () => showScreen("saves"),
+    },
+    {
+      label: t("openSettings"),
+      run: () => showScreen("settings"),
+    },
+  ];
+}
+
+function getSettingsOptions() {
+  return [
+    {
+      label: "English",
+      active: getLanguage() === "en",
+      run: () => setLanguage("en"),
+    },
+    {
+      label: "中文",
+      active: getLanguage() === "zh",
+      run: () => setLanguage("zh"),
+    },
+  ];
+}
+
+function getSaveActionsForSlot(slotId) {
+  const slot = saveStore.slots[slotId];
+
+  if (!slot) {
+    return [
+      {
+        label: t("emptySlot"),
+        run: () => {
+          const newSlot = createAndStoreSaveSlot(slotId);
+          if (!newSlot) return;
+          selectSaveSlot(newSlot.id);
+          enterSavedLocation();
+        },
+      },
+    ];
+  }
+
+  return [
+    {
+      label: t("play"),
+      run: () => {
+        selectSaveSlot(slot.id);
+        enterSavedLocation();
+      },
+    },
+    {
+      label: t("rename"),
+      run: () => renameSaveSlot(slot.id),
+    },
+    {
+      label: t("reset"),
+      run: () => resetSaveSlot(slot.id),
+    },
+    {
+      label: t("delete"),
+      run: () => deleteSaveSlot(slot.id),
+    },
+  ];
+}
+
+function setLanguage(language) {
+  saveStore.language = language === "zh" ? "zh" : "en";
+  saveSaveStore();
+  render();
+}
+
+function showScreen(view) {
+  activeView = view;
+
+  if (view === "settings") {
+    settingsSelectionIndex = getLanguage() === "zh" ? 1 : 0;
+  } else if (view === "saves") {
+    const activeIndex = activeSave ? saveSlotIds.indexOf(activeSave.id) : -1;
+    saveSelectionIndex = activeIndex === -1 ? 0 : activeIndex;
+    saveActionIndex = 0;
+  }
+
+  render();
+}
+
+function selectSaveSlot(slotId) {
+  activeSave = saveStore.slots[slotId] ?? null;
+
+  if (!activeSave) return;
+
+  saveStore.lastSlotId = slotId;
+  saveSaveStore();
+}
+
+function createAndStoreSaveSlot(slotId = getFirstEmptySaveSlotId()) {
+  if (!slotId) return null;
+
+  const slot = createSaveSlot(slotId, `${t("noSaveName")} ${slotNumber(slotId)}`);
+  saveStore.slots[slotId] = slot;
+  saveStore.lastSlotId = slotId;
+  saveSaveStore();
+
+  return slot;
+}
+
+function enterSavedLocation() {
+  if (!activeSave) {
+    activeView = "start";
+    render();
+    return;
+  }
+
+  if (
+    activeSave.currentView === "chapter-hub" &&
+    activeSave.currentChapterId &&
+    canOpenChapter(activeSave.currentChapterId)
+  ) {
+    enterChapterHub(activeSave.currentChapterId);
+  } else {
+    enterChapterMap();
+  }
+}
+
+function enterChapterMap() {
+  activeView = "chapter-map";
+  activeChapterId = null;
+  navPlayer = normalizePoint(activeSave?.chapterMapPosition, chapterMapLayout.playerStart);
+  updateActiveSaveLocation();
+  render();
+}
+
+function enterChapterHub(chapterId) {
+  const chapter = getChapterByIdForApp(chapterId);
+
+  if (!chapter || !canOpenChapter(chapter.id)) return;
+
+  activeView = "chapter-hub";
+  activeChapterId = chapter.id;
+  navPlayer = normalizePoint(
+    activeSave?.chapterHubPositions?.[chapter.id],
+    chapterHubLayout.playerStart,
+  );
+  updateActiveSaveLocation();
+  render();
+}
+
+function goBack() {
+  if (!isPlayerMode) return;
+
+  clearCompletionReturnTimer();
+
+  if (activeView === "level") {
+    returnToActiveChapterHub();
+  } else if (activeView === "chapter-hub") {
+    enterChapterMap();
+  } else if (activeView === "chapter-map" || activeView === "saves" || activeView === "settings") {
+    showScreen("start");
+  }
+}
+
+function moveNavigation(direction) {
+  const model = getNavigationModel();
+  const vector = directionVectors[direction];
+  const next = {
+    x: navPlayer.x + vector.x,
+    y: navPlayer.y + vector.y,
+  };
+
+  if (!isPointInside(next, model)) return;
+
+  const entry = model.entries.find((item) => item.x === next.x && item.y === next.y);
+
+  if (entry) {
+    if (!entry.unlocked) return;
+    activateNavigationEntry(entry);
+    return;
+  }
+
+  navPlayer = next;
+  saveNavigationPosition();
+  render();
+}
+
+function activateNavigationEntry(entry) {
+  if (entry.kind === "chapter") {
+    enterChapterHub(entry.chapterId);
+  } else if (entry.kind === "level") {
+    loadLevel(entry.levelId);
+    render();
+  } else if (entry.kind === "finale") {
+    playFinaleAnimation();
+  }
+}
+
+function loadLevel(levelId) {
+  const levelData = findLevel(campaign, levelId);
+
+  if (!levelData) {
+    throw new Error(`Unknown level "${levelId}".`);
+  }
+
+  activeLevelData = levelData;
+  activeLevel = parseLevel(levelData);
+  currentState = cloneState(activeLevel.initialState);
+  history = [];
+  pendingBoxAnimations = new Map();
+  clearCompletionReturnTimer();
+  activeChapterId = levelData.chapterId;
+  activeView = "level";
+  hideCompleteDialog();
+  statusMessage = t("ready");
+
+  if (isPlayerMode) {
+    activeSave.lastPlayedLevelId = levelId;
+    activeSave.currentView = "chapter-hub";
+    activeSave.currentChapterId = activeChapterId;
+    touchActiveSave();
+  } else {
+    progress.currentLevelId = levelId;
+    collapsedDevChapterIds.delete(activeChapterId);
+    saveDevProgress();
+  }
+}
+
+function move(direction) {
+  if (!activeLevel || !currentState) return;
+  if (completionReturnTimer) return;
+
+  const result = applyMove(activeLevel, currentState, direction);
+
+  if (!result.moved) {
+    statusMessage = "Blocked.";
+    pendingBoxAnimations = new Map();
+    render();
+    return;
+  }
+
+  pendingBoxAnimations = buildBoxSlideAnimations(currentState, result.state, direction);
+  history.push(currentState);
+  currentState = result.state;
+  statusMessage = result.pushed ? "Echo push." : "Moved.";
+
+  if (isSolved(activeLevel, currentState)) {
+    completeCurrentLevel();
+    statusMessage = "Solved.";
+
+    if (isPlayerMode) {
+      const hasSlideAnimation = pendingBoxAnimations.size > 0;
+
+      render();
+      pendingBoxAnimations = new Map();
+      schedulePlayerCompletionReturn(hasSlideAnimation);
+      return;
+    }
+
+    showCompleteDialog();
+  }
+
+  render();
+  pendingBoxAnimations = new Map();
+}
+
+function undo() {
+  clearCompletionReturnTimer();
+
+  if (history.length === 0) {
+    statusMessage = "Nothing to undo.";
+    render();
+    return;
+  }
+
+  hideCompleteDialog();
+  currentState = history.pop();
+  pendingBoxAnimations = new Map();
+  statusMessage = "Undone.";
+  render();
+}
+
+function restartLevel() {
+  if (!activeLevel) return;
+
+  clearCompletionReturnTimer();
+  hideCompleteDialog();
+  currentState = cloneState(activeLevel.initialState);
+  history = [];
+  pendingBoxAnimations = new Map();
+  statusMessage = "Restarted.";
+  render();
+}
+
+function stepLevel(offset) {
+  const levels = getVisibleLevelsForApp();
+  const currentIndex = levels.findIndex((level) => level.id === activeLevelData.id);
+  let index = currentIndex + offset;
+
+  while (index >= 0 && index < levels.length) {
+    const level = levels[index];
+
+    if (canOpenLevel(level.id)) {
+      loadLevel(level.id);
+      render();
+      return;
+    }
+
+    index += offset;
+  }
+}
+
+function completeCurrentLevel() {
+  const completed = getActiveProgress().completed[activeLevel.id] ?? {};
+  const bestMoves = Math.min(completed.bestMoves ?? Infinity, currentState.moves);
+  const bestPushes = Math.min(completed.bestPushes ?? Infinity, currentState.pushes);
+
+  getActiveProgress().completed[activeLevel.id] = {
+    bestMoves,
+    bestPushes,
+  };
+
+  if (isPlayerMode) {
+    activeSave.lastPlayedLevelId = activeLevel.id;
+    touchActiveSave();
+  } else {
+    saveDevProgress();
+  }
+}
+
+function returnToActiveChapterHub() {
+  clearCompletionReturnTimer();
+
+  const chapterId = activeChapterId ?? activeLevelData?.chapterId;
+
+  if (chapterId) {
+    enterChapterHub(chapterId);
+  } else {
+    enterChapterMap();
+  }
+}
+
+function schedulePlayerCompletionReturn(hasSlideAnimation) {
+  clearCompletionReturnTimer();
+
+  const delay = hasSlideAnimation ? playerCompletionReturnDelayMs : 0;
+
+  completionReturnTimer = window.setTimeout(() => {
+    completionReturnTimer = null;
+    returnToActiveChapterHub();
+  }, delay);
+}
+
+function clearCompletionReturnTimer() {
+  if (!completionReturnTimer) return;
+
+  window.clearTimeout(completionReturnTimer);
+  completionReturnTimer = null;
+}
+
+function render() {
+  updateViewClass();
+
+  if (isPlayerMode) {
+    renderPlayerScreens();
+    renderPlayerText();
+
+    if (activeView === "chapter-map" || activeView === "chapter-hub" || activeView === "level") {
+      renderHeader();
+      renderBoard();
+      renderControls();
+    }
+
+    return;
+  }
+
+  renderHeader();
+  renderBoard();
+  renderLevelList();
+  renderControls();
+}
+
+function updateViewClass() {
+  for (const view of viewNames) {
+    elements.app.classList.remove(`view-${view}`);
+  }
+
+  elements.app.classList.add(`view-${activeView}`);
+}
+
+function renderPlayerScreens() {
+  const screenView = ["start", "saves", "settings"].includes(activeView);
+  elements.startScreen.hidden = activeView !== "start";
+  elements.saveScreen.hidden = activeView !== "saves";
+  elements.settingsScreen.hidden = activeView !== "settings";
+  elements.screenKeyHints.hidden = !screenView;
+  elements.playArea.hidden = !["chapter-map", "chapter-hub", "level"].includes(activeView);
+
+  if (activeView === "start") {
+    renderStartOptions();
+  }
+
+  if (activeView === "saves") {
+    renderSaveList();
+  }
+
+  if (activeView === "settings") {
+    renderSettingsOptions();
+  }
+}
+
+function renderPlayerText() {
+  document.documentElement.lang = getLanguage() === "zh" ? "zh-CN" : "en";
+  elements.startTitle.textContent = t("gameTitle");
+  elements.saveTitle.textContent = t("saveTitle");
+  elements.settingsTitle.textContent = t("settingsTitle");
+  renderKeyHints();
+}
+
+function renderKeyHints() {
+  const actionItems = getActionHintItems();
+  const arrowKeys = getMoveHintKeys();
+
+  renderKeyHintSet(elements.actionHints, elements.moveHints, actionItems, arrowKeys);
+  renderKeyHintSet(
+    elements.screenActionHints,
+    elements.screenMoveHints,
+    actionItems,
+    arrowKeys,
+  );
+}
+
+function renderKeyHintSet(actionElement, moveElement, actions, arrowKeys) {
+  actionElement.innerHTML = "";
+  moveElement.innerHTML = "";
+
+  for (const action of actions) {
+    const row = document.createElement("div");
+    row.className = "key-hint-row";
+    const keyGroup = document.createElement("span");
+    keyGroup.className = "keycap-group";
+
+    for (const key of action.keys) {
+      keyGroup.append(renderKeycap(key));
+    }
+
+    const label = document.createElement("span");
+    label.className = "key-label";
+    label.textContent = action.label;
+    row.append(keyGroup, label);
+    actionElement.append(row);
+  }
+
+  moveElement.append(renderArrowKeyGrid(arrowKeys));
+}
+
+function getActionHintItems() {
+  if (activeView === "level") {
+    return [
+      { keys: ["Z"], label: t("undo") },
+      { keys: ["R"], label: t("restart") },
+      { keys: ["Esc", "Q"], label: t("back") },
+    ];
+  }
+
+  if (activeView === "chapter-map" || activeView === "chapter-hub") {
+    return [{ keys: ["Esc", "Q"], label: t("back") }];
+  }
+
+  if (activeView === "start") {
+    return [{ keys: ["Enter", "Space"], label: t("select") }];
+  }
+
+  return [
+    { keys: ["Enter", "Space"], label: t("select") },
+    { keys: ["Esc", "Q"], label: t("back") },
+  ];
+}
+
+function getMoveHintKeys() {
+  if (activeView === "start" || activeView === "settings") {
+    return ["up", "down"];
+  }
+
+  return ["up", "down", "left", "right"];
+}
+
+function renderArrowKeyGrid(activeKeys) {
+  const activeSet = new Set(activeKeys);
+  const arrowGrid = document.createElement("div");
+  arrowGrid.className = "arrow-key-grid";
+  const slots = [
+    null,
+    { key: "up", label: "↑" },
+    null,
+    { key: "left", label: "←" },
+    { key: "down", label: "↓" },
+    { key: "right", label: "→" },
+  ];
+
+  for (const slot of slots) {
+    arrowGrid.append(
+      slot && activeSet.has(slot.key) ? renderKeycap(slot.label) : renderArrowSpacer(),
+    );
+  }
+
+  return arrowGrid;
+}
+
+function renderKeycap(label) {
+  const keycap = document.createElement("span");
+  keycap.className = "keycap";
+  keycap.textContent = label;
+  return keycap;
+}
+
+function renderArrowSpacer() {
+  const spacer = document.createElement("span");
+  spacer.className = "arrow-key-spacer";
+  return spacer;
+}
+
+function renderHeader() {
+  if (isPlayerMode) {
+    renderPlayerHeader();
+    return;
+  }
+
+  const titlePrefix = config.showDevInfo ? `${activeLevel.id}: ` : "";
+  elements.levelTitle.textContent = `${titlePrefix}${formatLevelTitle(activeLevel)}`;
+  elements.levelMeta.textContent = config.showDevInfo
+    ? `${activeLevel.chapterTitle} / ${activeLevelData.type} / human rating ${formatRating(activeLevel.humanSubjectiveRating)}`
+    : activeLevel.chapterTitle;
+  elements.status.textContent = statusMessage;
+  elements.moves.textContent = String(currentState.moves);
+  elements.pushes.textContent = String(currentState.pushes);
+}
+
+function renderPlayerHeader() {
+  if (activeView === "chapter-map") {
+    elements.levelTitle.textContent = t("chapterMapTitle");
+    elements.levelMeta.textContent = activeSave?.name ?? "";
+  } else if (activeView === "chapter-hub") {
+    const chapter = getChapterByIdForApp(activeChapterId);
+    elements.levelTitle.textContent = localizeChapterTitle(chapter);
+    elements.levelMeta.textContent = "";
+  } else if (activeView === "level") {
+    elements.levelTitle.textContent = localizeLevelTitle(activeLevel);
+    elements.levelMeta.textContent = localizeChapterTitle({
+      title: activeLevel.chapterTitle,
+      titleZh: activeLevel.chapterTitleZh,
+    });
+  }
+
+  elements.status.textContent = statusMessage;
+  elements.moves.textContent = currentState ? String(currentState.moves) : "0";
+  elements.pushes.textContent = currentState ? String(currentState.pushes) : "0";
+}
+
+function renderBoard() {
+  if (isPlayerMode && (activeView === "chapter-map" || activeView === "chapter-hub")) {
+    renderNavigationBoard();
+    return;
+  }
+
+  renderPuzzleBoard();
+}
+
+function renderPuzzleBoard() {
+  elements.board.innerHTML = "";
+  elements.board.className = "board puzzle-board";
+  elements.board.style.gridTemplateColumns = `repeat(${activeLevel.width}, var(--cell-size))`;
+
+  for (let y = 0; y < activeLevel.height; y += 1) {
+    for (let x = 0; x < activeLevel.width; x += 1) {
+      elements.board.append(renderPuzzleCell(x, y));
+    }
+  }
+}
+
+function renderNavigationBoard() {
+  const model = getNavigationModel();
+  elements.board.innerHTML = "";
+  elements.board.className = "board nav-board";
+  elements.board.style.gridTemplateColumns = `repeat(${model.width}, var(--cell-size))`;
+
+  for (let y = 0; y < model.height; y += 1) {
+    for (let x = 0; x < model.width; x += 1) {
+      elements.board.append(renderNavigationCell(model, x, y));
+    }
+  }
+}
+
+function renderNavigationCell(model, x, y) {
+  const cell = document.createElement("div");
+  const entry = model.entries.find((item) => item.x === x && item.y === y);
+  cell.className = "cell nav-cell floor";
+
+  if (entry) {
+    cell.classList.add("nav-entry", `nav-${entry.type}`);
+    cell.classList.toggle("nav-open", entry.unlocked);
+    cell.classList.toggle("nav-locked", !entry.unlocked);
+    cell.classList.toggle("nav-complete", Boolean(entry.complete));
+    cell.classList.toggle("nav-missing", Boolean(entry.missing));
+    cell.append(renderNavigationLabel(entry.label));
+    if (entry.progressLabel) {
+      cell.append(renderNavigationBadge(entry.progressLabel));
+    }
+    cell.title = entry.title;
+  }
+
+  if (navPlayer.x === x && navPlayer.y === y) {
+    cell.classList.add("player");
+    cell.append(renderPlayerToken());
+  }
+
+  return cell;
+}
+
+function renderNavigationLabel(label) {
+  const element = document.createElement("span");
+  element.className = "nav-label";
+  element.textContent = label;
+  return element;
+}
+
+function renderNavigationBadge(label) {
+  const element = document.createElement("span");
+  element.className = "nav-badge";
+  element.textContent = label;
+  return element;
+}
+
+function renderPuzzleCell(x, y) {
+  const position = toPositionKey(x, y);
+  const cell = document.createElement("div");
+  cell.className = "cell";
+  const boxIndex = getBoxIndexAt(currentState, x, y, activeLevel);
+  const playerAtCell = isPlayerAtCell(x, y);
+  const swapGroup = getSwapGroupAt(position);
+  const portalGroup = getPortalGroupForRender(position);
+
+  if (activeLevel.walls.has(position)) {
+    cell.classList.add("wall");
+  } else if (activeLevel.mutes.has(position)) {
+    cell.classList.add("floor", "mechanism-floor", "mute");
+  } else if (swapGroup) {
+    cell.classList.add("floor", "mechanism-floor", "swap");
+    applyMechanismGroupStyle(cell, swapGroup);
+  } else if (portalGroup) {
+    cell.classList.add("floor", "mechanism-floor", "portal");
+    applyMechanismGroupStyle(cell, portalGroup);
+  } else if (activeLevel.goals.has(position)) {
+    cell.classList.add("floor", "mechanism-floor", "goal");
+  } else {
+    cell.classList.add("floor");
+  }
+
+  if (boxIndex !== -1 || playerAtCell) {
+    cell.classList.add("mechanism-occupied");
+  }
+
+  if (boxIndex !== -1) {
+    const box = currentState.boxes[boxIndex];
+    cell.classList.add("box");
+    if (box.type === "heavy") cell.classList.add("heavy-box");
+    if (box.type === "inertia") cell.classList.add("inertia-box");
+    if (activeLevel.goals.has(position)) cell.classList.add("box-on-goal");
+    cell.append(renderBoxToken(box, pendingBoxAnimations.get(box.id)));
+  }
+
+  if (playerAtCell) {
+    cell.classList.add("player");
+    cell.append(renderPlayerToken());
+  }
+
+  return cell;
+}
+
+function renderBoxToken(box, animation = null) {
+  const token = document.createElement("span");
+  token.className = "box-token";
+  token.setAttribute("aria-label", getBoxLabel(box));
+  token.style.setProperty("--box-color", getGroupPalette(box.group).box);
+
+  if (animation) {
+    token.classList.add("box-slide-animation");
+    token.style.setProperty(
+      "--slide-from-x",
+      `calc(${animation.fromDx * 100}% + ${animation.fromDx * 4}px)`,
+    );
+    token.style.setProperty(
+      "--slide-from-y",
+      `calc(${animation.fromDy * 100}% + ${animation.fromDy * 4}px)`,
+    );
+
+    if (animation.portal) {
+      token.classList.add("box-portal-slide-animation");
+      setSlideOffset(token, "--slide-portal-entry-x", animation.entryDx);
+      setSlideOffset(token, "--slide-portal-entry-y", animation.entryDy);
+      setSlideOffset(token, "--slide-portal-exit-x", animation.exitDx);
+      setSlideOffset(token, "--slide-portal-exit-y", animation.exitDy);
+    }
+  }
+
+  return token;
+}
+
+function setSlideOffset(element, name, value) {
+  element.style.setProperty(name, `calc(${value * 100}% + ${value * 4}px)`);
+}
+
+function renderPlayerToken() {
+  const token = document.createElement("span");
+  token.className = "player-token";
+  token.setAttribute("aria-label", "Player");
+  return token;
+}
+
+function renderStartOptions() {
+  renderKeyboardMenu(
+    elements.startOptions,
+    getStartActions().map((action, index) => ({
+      label: action.label,
+      selected: index === startSelectionIndex,
+      primary: index === 0,
+    })),
+  );
+}
+
+function renderSettingsOptions() {
+  const options = getSettingsOptions();
+  const languageLabel = document.createElement("div");
+  languageLabel.className = "menu-section-label";
+  languageLabel.textContent = t("language");
+  elements.settingsOptions.innerHTML = "";
+  elements.settingsOptions.append(languageLabel);
+  appendKeyboardMenuItems(
+    elements.settingsOptions,
+    options.map((option, index) => ({
+      label: `${option.active ? "[x] " : "[ ] "}${option.label}`,
+      selected: index === settingsSelectionIndex,
+      active: option.active,
+    })),
+  );
+}
+
+function renderKeyboardMenu(container, items) {
+  container.innerHTML = "";
+  appendKeyboardMenuItems(container, items);
+}
+
+function appendKeyboardMenuItems(container, items) {
+  for (const item of items) {
+    const element = document.createElement("div");
+    element.className = "keyboard-menu-item";
+    if (item.selected) element.classList.add("selected");
+    if (item.primary) element.classList.add("primary");
+    if (item.active) element.classList.add("active");
+    element.textContent = item.label;
+    container.append(element);
+  }
+}
+
+function renderSaveList() {
+  elements.saveList.innerHTML = "";
+
+  saveSelectionIndex = clampIndex(saveSelectionIndex, saveSlotIds.length);
+  const visibleLevelIds = getVisibleLevelsForApp().map((level) => level.id);
+
+  for (const [index, slotId] of saveSlotIds.entries()) {
+    const slot = saveStore.slots[slotId];
+    const actions = getSaveActionsForSlot(slotId);
+    const row = document.createElement("div");
+    row.className = "save-row";
+    if (index === saveSelectionIndex) row.classList.add("selected");
+
+    if (!slot) {
+      const emptySummary = document.createElement("div");
+      emptySummary.className = "save-summary";
+      const name = document.createElement("strong");
+      name.textContent = slotLabel(slotId);
+      const meta = document.createElement("span");
+      meta.textContent = t("emptySlot");
+      emptySummary.append(name, meta);
+      row.append(emptySummary, renderSaveActions(actions, index));
+      elements.saveList.append(row);
+      continue;
+    }
+
+    if (slot.id === activeSave?.id) {
+      row.classList.add("active");
+    }
+
+    const summary = document.createElement("div");
+    summary.className = "save-summary";
+    const name = document.createElement("strong");
+    name.textContent = slot.name || `${t("noSaveName")} ${slotNumber(slot.id)}`;
+    const meta = document.createElement("span");
+    meta.textContent = formatSaveCompletion(slot, visibleLevelIds);
+    summary.append(name, meta);
+
+    row.append(summary, renderSaveActions(actions, index));
+    elements.saveList.append(row);
+  }
+}
+
+function renderSaveActions(actions, rowIndex) {
+  const actionsElement = document.createElement("div");
+  actionsElement.className = "save-actions";
+
+  if (rowIndex === saveSelectionIndex) {
+    saveActionIndex = clampIndex(saveActionIndex, actions.length);
+  }
+
+  actions.forEach((action, actionIndex) => {
+    const item = document.createElement("span");
+    item.className = "save-action";
+    if (rowIndex === saveSelectionIndex && actionIndex === saveActionIndex) {
+      item.classList.add("selected");
+    }
+    item.textContent = action.label;
+    actionsElement.append(item);
+  });
+
+  return actionsElement;
+}
+
+function renameSaveSlot(slotId) {
+  const slot = saveStore.slots[slotId];
+  if (!slot) return;
+
+  const nextName = window.prompt(t("renamePrompt"), slot.name);
+  if (!nextName) return;
+
+  slot.name = nextName.trim() || slot.name;
+  touchSaveSlot(slot);
+  render();
+}
+
+function resetSaveSlot(slotId) {
+  const slot = saveStore.slots[slotId];
+  if (!slot || !window.confirm(t("resetConfirm"))) return;
+
+  const resetSlot = createSaveSlot(slotId, slot.name);
+  saveStore.slots[slotId] = resetSlot;
+
+  if (activeSave?.id === slotId) {
+    activeSave = resetSlot;
+  }
+
+  saveSaveStore();
+  render();
+}
+
+function deleteSaveSlot(slotId) {
+  if (!saveStore.slots[slotId] || !window.confirm(t("deleteConfirm"))) return;
+
+  delete saveStore.slots[slotId];
+
+  if (saveStore.lastSlotId === slotId) {
+    saveStore.lastSlotId = getFirstExistingSaveSlotId();
+  }
+
+  if (activeSave?.id === slotId) {
+    activeSave = null;
+  }
+
+  saveSaveStore();
+  render();
+}
+
+function renderLevelList() {
+  initializeDevChapterCollapseState();
+  elements.chapterList.innerHTML = "";
+
+  for (const chapter of campaign.chapters) {
+    const chapterElement = document.createElement("section");
+    chapterElement.className = "chapter";
+    if (chapter.id === activeChapterId) {
+      chapterElement.classList.add("active-chapter");
+    }
+
+    const chapterProgress = getChapterProgress(campaign, chapter.id, progress);
+    const collapsed = collapsedDevChapterIds.has(chapter.id);
+    if (collapsed) {
+      chapterElement.classList.add("collapsed");
+    }
+
+    const chapterHeading = document.createElement("h2");
+    const chapterToggle = document.createElement("button");
+    chapterToggle.className = "chapter-toggle";
+    chapterToggle.type = "button";
+    chapterToggle.setAttribute("aria-expanded", String(!collapsed));
+    chapterToggle.setAttribute("aria-controls", `chapter-levels-${chapter.id}`);
+    chapterToggle.addEventListener("click", () => {
+      toggleDevChapter(chapter.id);
+    });
+
+    const chapterIndicator = document.createElement("span");
+    chapterIndicator.className = "chapter-toggle-indicator";
+    chapterIndicator.textContent = collapsed ? "+" : "-";
+
+    const chapterTitle = document.createElement("span");
+    chapterTitle.className = "chapter-title";
+    chapterTitle.textContent = chapter.title;
+
+    chapterToggle.append(chapterIndicator, chapterTitle);
+    chapterHeading.append(chapterToggle);
+
+    const chapterMeta = document.createElement("p");
+    chapterMeta.className = "chapter-meta";
+    chapterMeta.textContent = formatDevChapterProgress(chapterProgress);
+    chapterElement.append(chapterHeading, chapterMeta);
+
+    const levelsElement = document.createElement("div");
+    levelsElement.className = "level-list";
+    levelsElement.id = `chapter-levels-${chapter.id}`;
+    levelsElement.hidden = collapsed;
+
+    for (const level of chapter.levels.filter(isVisibleLevelForApp)) {
+      levelsElement.append(renderLevelButton(level));
+    }
+
+    chapterElement.append(levelsElement);
+    elements.chapterList.append(chapterElement);
+  }
+}
+
+function initializeDevChapterCollapseState() {
+  if (isPlayerMode || devChapterCollapseInitialized) return;
+
+  collapsedDevChapterIds = new Set(
+    campaign.chapters
+      .map((chapter) => chapter.id)
+      .filter((chapterId) => chapterId !== activeChapterId),
+  );
+  devChapterCollapseInitialized = true;
+}
+
+function toggleDevChapter(chapterId) {
+  if (collapsedDevChapterIds.has(chapterId)) {
+    collapsedDevChapterIds.delete(chapterId);
+  } else {
+    collapsedDevChapterIds.add(chapterId);
+  }
+
+  render();
+}
+
+function renderLevelButton(level) {
+  const unlocked = canOpenLevel(level.id);
+  const complete = isLevelComplete(level.id);
+  const button = document.createElement("button");
+  button.className = "level-button";
+  button.type = "button";
+  button.disabled = !unlocked;
+  if (level.id === activeLevelData.id) button.classList.add("active");
+  if (complete) button.classList.add("complete");
+  button.innerHTML = `
+    <span class="level-id">${level.id}<\/span>
+    <span class="level-name">${formatLevelTitle(level)}<\/span>
+    <span class="level-type">${level.type}<\/span>
+    ${complete ? '<span class="level-check">done<\/span>' : ""}
+  `;
+  button.addEventListener("click", () => {
+    if (!unlocked) return;
+    loadLevel(level.id);
+    closeLevelMenu();
+    render();
+  });
+
+  return button;
+}
+
+function renderControls() {
+  elements.undo.disabled = history.length === 0;
+
+  if (!activeLevelData) {
+    elements.previous.disabled = true;
+    elements.next.disabled = true;
+    elements.completeNext.disabled = true;
+    return;
+  }
+
+  const levels = getVisibleLevelsForApp();
+  const currentIndex = levels.findIndex((level) => level.id === activeLevelData.id);
+  const hasPrevious = hasUnlockedLevelInDirection(levels, currentIndex, -1);
+  const hasNext = hasUnlockedLevelInDirection(levels, currentIndex, 1);
+
+  elements.previous.disabled = !hasPrevious;
+  elements.next.disabled = !hasNext;
+  elements.completeNext.disabled = !hasNext;
+}
+
+function getNavigationModel() {
+  return activeView === "chapter-map" ? getChapterMapModel() : getChapterHubModel();
+}
+
+function getChapterMapModel() {
+  const orderedChapters = getOrderedChaptersForApp();
+  const chaptersByOrder = new Map(orderedChapters.map((chapter) => [chapter.order, chapter]));
+  const entries = chapterMapLayout.positions.map((position) => {
+    const chapter = chaptersByOrder.get(position.order);
+    const unlocked = Boolean(chapter && canOpenChapter(chapter.id));
+    const unlockProgress = chapter
+      ? getChapterUnlockProgress(chapter, orderedChapters)
+      : null;
+
+    return {
+      ...position,
+      kind: "chapter",
+      type: "chapter",
+      chapterId: chapter?.id,
+      complete: Boolean(chapter && isPlayableChapterComplete(chapter)),
+      label: String(position.order),
+      missing: !chapter,
+      progressLabel:
+        chapter && !unlocked && unlockProgress
+          ? formatChapterUnlockProgress(unlockProgress)
+          : "",
+      title: chapter ? localizeChapterTitle(chapter) : t("missingChapter"),
+      unlocked,
+    };
+  });
+  const finalChapter = orderedChapters[orderedChapters.length - 1];
+  const finaleProgress = getPlayableChapterProgress(finalChapter);
+  const finaleUnlocked = Boolean(finalChapter && isPlayableChapterComplete(finalChapter));
+
+  entries.push({
+    ...chapterMapLayout.finalePosition,
+    kind: "finale",
+    type: "finale",
+    complete: false,
+    label: "",
+    missing: false,
+    progressLabel: !finaleUnlocked ? formatChapterUnlockProgress(finaleProgress) : "",
+    title: t("finale"),
+    unlocked: finaleUnlocked,
+  });
+
+  return {
+    width: chapterMapLayout.width,
+    height: chapterMapLayout.height,
+    entries,
+  };
+}
+
+function getChapterHubModel() {
+  const chapter = getChapterByIdForApp(activeChapterId);
+  const entries = [];
+
+  if (!chapter) {
+    return {
+      width: chapterHubLayout.width,
+      height: chapterHubLayout.height,
+      entries,
+    };
+  }
+
+  const requiredLevels = chapter.levels.filter((level) => level.type === "required");
+  const standardLevels = chapter.levels.filter((level) => level.type === "standard");
+
+  requiredLevels.forEach((level, index) => {
+    entries.push(createLevelNavigationEntry(level, chapterHubLayout.levelPositions[index], index + 1));
+  });
+  standardLevels.forEach((level, index) => {
+    entries.push(
+      createLevelNavigationEntry(
+        level,
+        chapterHubLayout.levelPositions[requiredLevels.length + index],
+        requiredLevels.length + index + 1,
+      ),
+    );
+  });
+  const nextChapter = getNextAvailableChapter(chapter);
+
+  if (nextChapter) {
+    const unlocked = canOpenChapter(nextChapter.id);
+    const unlockProgress = getChapterUnlockProgress(nextChapter);
+    entries.push({
+      ...chapterHubLayout.nextChapterPosition,
+      kind: "chapter",
+      type: "next-chapter",
+      chapterId: nextChapter.id,
+      complete: isPlayableChapterComplete(nextChapter),
+      label: String(nextChapter.order),
+      missing: false,
+      progressLabel:
+        !unlocked && unlockProgress ? formatChapterUnlockProgress(unlockProgress) : "",
+      title: localizeChapterTitle(nextChapter),
+      unlocked,
+    });
+  }
+
+  return {
+    width: chapterHubLayout.width,
+    height: chapterHubLayout.height,
+    entries: entries.filter(Boolean),
+  };
+}
+
+function getChapterUnlockProgress(chapter, orderedChapters = getOrderedChaptersForApp()) {
+  if (!chapter) return null;
+
+  const chapterIndex = orderedChapters.findIndex((item) => item.id === chapter.id);
+
+  if (chapterIndex <= 0) return null;
+
+  const previousChapter = orderedChapters[chapterIndex - 1];
+  const previousProgress = getChapterProgress(campaign, previousChapter.id, getActiveProgress());
+
+  return previousProgress ? getChapterGateProgress(previousProgress) : null;
+}
+
+function getChapterGateProgress(chapterProgress) {
+  if (!chapterProgress) return null;
+
+  const requiredTotal = chapterProgress.required.total;
+  const requiredCompleted = chapterProgress.required.completed;
+  const standardRequired = chapterProgress.standard.requiredForNextChapter;
+  const standardCompleted = Math.min(
+    chapterProgress.standard.completed,
+    standardRequired,
+  );
+
+  return {
+    completed: Math.min(requiredCompleted + standardCompleted, requiredTotal + standardRequired),
+    total: requiredTotal + standardRequired,
+  };
+}
+
+function formatChapterUnlockProgress(unlockProgress) {
+  if (!unlockProgress || unlockProgress.total <= 0) return "";
+
+  return `${unlockProgress.completed}/${unlockProgress.total}`;
+}
+
+function isPlayableChapterComplete(chapter) {
+  const progress = getPlayableChapterProgress(chapter);
+
+  return progress.total > 0 && progress.completed === progress.total;
+}
+
+function getPlayableChapterProgress(chapter) {
+  if (!chapter) {
+    return { completed: 0, total: 0 };
+  }
+
+  const playableLevels = chapter.levels.filter((level) => level.type !== "challenge");
+
+  return {
+    completed: playableLevels.filter((level) => isLevelComplete(level.id)).length,
+    total: playableLevels.length,
+  };
+}
+
+function createLevelNavigationEntry(level, position, label) {
+  if (!position) return null;
+
+  return {
+    ...position,
+    kind: "level",
+    type: level.type ?? "standard",
+    levelId: level.id,
+    complete: isLevelComplete(level.id),
+    label: String(label).padStart(2, "0"),
+    title: localizeLevelTitle(level),
+    unlocked: canOpenLevel(level.id),
+  };
+}
+
+function getNextAvailableChapter(chapter) {
+  const chapters = getOrderedChaptersForApp();
+  const index = chapters.findIndex((item) => item.id === chapter.id);
+
+  if (index === -1) return null;
+
+  return chapters[index + 1] ?? null;
+}
+
+function getOrderedChaptersForApp() {
+  return [...campaign.chapters].sort((left, right) => (left.order ?? 0) - (right.order ?? 0));
+}
+
+function getChapterByIdForApp(chapterId) {
+  return campaign.chapters.find((chapter) => chapter.id === chapterId) ?? null;
+}
+
+function canOpenChapter(chapterId) {
+  return config.unlockAllLevels || isChapterUnlocked(campaign, chapterId, getActiveProgress());
+}
+
+function canOpenLevel(levelId) {
+  return config.unlockAllLevels || isLevelUnlocked(campaign, levelId, getActiveProgress());
+}
+
+function getActiveProgress() {
+  return isPlayerMode ? activeSave ?? createSaveSlot("preview") : progress;
+}
+
+function chooseInitialLevelId() {
+  const savedLevelId = progress.currentLevelId;
+
+  if (savedLevelId && isVisibleLevelIdForApp(savedLevelId) && canOpenLevel(savedLevelId)) {
+    return savedLevelId;
+  }
+
+  return getAvailableLevelIds()[0] ?? getVisibleLevelsForApp()[0]?.id ?? flattenLevels(campaign)[0].id;
+}
+
+function getAvailableLevelIds() {
+  if (config.unlockAllLevels) {
+    return getVisibleLevelsForApp().map((level) => level.id);
+  }
+
+  return getUnlockedLevelIds(campaign, getActiveProgress()).filter(isVisibleLevelIdForApp);
+}
+
+function getVisibleLevelsForApp() {
+  return flattenLevels(campaign).filter(isVisibleLevelForApp);
+}
+
+function isVisibleLevelIdForApp(levelId) {
+  return getVisibleLevelsForApp().some((level) => level.id === levelId);
+}
+
+function isVisibleLevelForApp(level) {
+  return level.type !== "challenge";
+}
+
+function hasUnlockedLevelInDirection(levels, currentIndex, offset) {
+  for (let index = currentIndex + offset; index >= 0 && index < levels.length; index += offset) {
+    if (canOpenLevel(levels[index].id)) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+function isLevelComplete(levelId) {
+  return Boolean(getActiveProgress().completed[levelId]);
+}
+
+function formatSaveCompletion(slot, visibleLevelIds) {
+  const completed = visibleLevelIds.filter((levelId) => slot.completed?.[levelId]).length;
+
+  return `${completed}/${visibleLevelIds.length}`;
+}
+
+function saveNavigationPosition() {
+  if (!isPlayerMode || !activeSave) return;
+
+  if (activeView === "chapter-map") {
+    activeSave.chapterMapPosition = { ...navPlayer };
+  } else if (activeView === "chapter-hub" && activeChapterId) {
+    activeSave.chapterHubPositions[activeChapterId] = { ...navPlayer };
+  }
+
+  touchActiveSave();
+}
+
+function updateActiveSaveLocation() {
+  if (!isPlayerMode || !activeSave) return;
+
+  activeSave.currentView = activeView;
+  activeSave.currentChapterId = activeChapterId;
+  saveNavigationPosition();
+}
+
+function touchActiveSave() {
+  if (!activeSave) return;
+
+  touchSaveSlot(activeSave);
+}
+
+function touchSaveSlot(slot) {
+  slot.updatedAt = new Date().toISOString();
+  saveStore.lastSlotId = slot.id;
+  saveSaveStore();
+}
+
+function loadSaveStore() {
+  const primary = readStoredJson(config.storageKey);
+
+  if (primary) {
+    return normalizeSaveStore(primary);
+  }
+
+  const legacy = readStoredJson(config.legacyStorageKey);
+
+  if (legacy) {
+    return normalizeSaveStore(legacy);
+  }
+
+  return createEmptySaveStore();
+}
+
+function saveSaveStore() {
+  try {
+    window.localStorage?.setItem(config.storageKey, JSON.stringify(saveStore));
+  } catch {
+    // File-based browser storage can be unavailable in some browsers.
+  }
+}
+
+function readStoredJson(key) {
+  if (!key) return null;
+
+  try {
+    const serialized = window.localStorage?.getItem(key);
+    return serialized ? JSON.parse(serialized) : null;
+  } catch {
+    return null;
+  }
+}
+
+function normalizeSaveStore(value) {
+  if (!value || typeof value !== "object") {
+    return createEmptySaveStore();
+  }
+
+  if (value.version !== 3 || !value.slots) {
+    return migrateLegacyProgress(value);
+  }
+
+  const slots = {};
+
+  for (const slotId of saveSlotIds) {
+    const slot = value.slots[slotId];
+
+    if (slot && typeof slot === "object") {
+      slots[slotId] = normalizeSaveSlot(slot, slotId);
+    }
+  }
+
+  const lastSlotId = slots[value.lastSlotId] ? value.lastSlotId : getFirstExistingSaveSlotId(slots);
+
+  return {
+    version: 3,
+    language: value.language === "zh" ? "zh" : "en",
+    lastSlotId,
+    slots,
+  };
+}
+
+function migrateLegacyProgress(value) {
+  const store = createEmptySaveStore();
+  const slot = createSaveSlot("slot-1");
+  const legacy = normalizeDevProgress(value);
+  slot.completed = legacy.completed;
+  slot.lastPlayedLevelId = legacy.currentLevelId;
+  store.slots[slot.id] = slot;
+  store.lastSlotId = slot.id;
+
+  return store;
+}
+
+function createEmptySaveStore() {
+  return {
+    version: 3,
+    language: "en",
+    lastSlotId: null,
+    slots: {},
+  };
+}
+
+function createSaveSlot(slotId, name = null) {
+  const now = new Date().toISOString();
+
+  return {
+    id: slotId,
+    name: name ?? `Save ${slotNumber(slotId)}`,
+    createdAt: now,
+    updatedAt: now,
+    currentView: "chapter-map",
+    currentChapterId: null,
+    chapterMapPosition: { ...chapterMapLayout.playerStart },
+    chapterHubPositions: {},
+    lastPlayedLevelId: null,
+    completed: {},
+  };
+}
+
+function normalizeSaveSlot(value, fallbackId) {
+  const slotId = saveSlotIds.includes(value.id) ? value.id : fallbackId;
+  const slot = createSaveSlot(slotId, value.name);
+  const knownLevelIds = getKnownLevelIdSet();
+  const completed = {};
+
+  if (value.completed && typeof value.completed === "object") {
+    for (const [levelId, result] of Object.entries(value.completed)) {
+      if (knownLevelIds.has(levelId)) {
+        completed[levelId] = result;
+      }
+    }
+  }
+
+  slot.createdAt = typeof value.createdAt === "string" ? value.createdAt : slot.createdAt;
+  slot.updatedAt = typeof value.updatedAt === "string" ? value.updatedAt : slot.updatedAt;
+  slot.currentView = value.currentView === "chapter-hub" ? "chapter-hub" : "chapter-map";
+  slot.currentChapterId =
+    typeof value.currentChapterId === "string" && getChapterByIdForApp(value.currentChapterId)
+      ? value.currentChapterId
+      : null;
+  slot.chapterMapPosition = normalizePoint(value.chapterMapPosition, chapterMapLayout.playerStart);
+  slot.chapterHubPositions = normalizeChapterHubPositions(value.chapterHubPositions);
+  slot.lastPlayedLevelId =
+    typeof value.lastPlayedLevelId === "string" && knownLevelIds.has(value.lastPlayedLevelId)
+      ? value.lastPlayedLevelId
+      : null;
+  slot.completed = completed;
+
+  return slot;
+}
+
+function normalizeChapterHubPositions(value) {
+  const positions = {};
+
+  if (!value || typeof value !== "object") return positions;
+
+  for (const chapter of campaign.chapters) {
+    positions[chapter.id] = normalizePoint(value[chapter.id], chapterHubLayout.playerStart);
+  }
+
+  return positions;
+}
+
+function getLastSaveSlot() {
+  if (saveStore.lastSlotId && saveStore.slots[saveStore.lastSlotId]) {
+    return saveStore.slots[saveStore.lastSlotId];
+  }
+
+  const firstId = getFirstExistingSaveSlotId();
+  return firstId ? saveStore.slots[firstId] : null;
+}
+
+function getFirstExistingSaveSlotId(slots = saveStore.slots) {
+  return saveSlotIds.find((slotId) => Boolean(slots[slotId])) ?? null;
+}
+
+function getFirstEmptySaveSlotId() {
+  return saveSlotIds.find((slotId) => !saveStore.slots[slotId]) ?? null;
+}
+
+function slotNumber(slotId) {
+  return Number(slotId.replace("slot-", ""));
+}
+
+function slotLabel(slotId) {
+  return `${t("noSaveName")} ${slotNumber(slotId)}`;
+}
+
+function loadDevProgress() {
+  return normalizeDevProgress(readStoredJson(config.storageKey));
+}
+
+function saveDevProgress() {
+  try {
+    window.localStorage?.setItem(config.storageKey, JSON.stringify(progress));
+  } catch {
+    // File-based browser storage can be unavailable in some browsers.
+  }
+}
+
+function createDevProgress() {
+  return {
+    version: 2,
+    currentLevelId: null,
+    completed: {},
+  };
+}
+
+function normalizeDevProgress(value) {
+  if (!value || typeof value !== "object") {
+    return createDevProgress();
+  }
+
+  const knownLevelIds = getKnownLevelIdSet();
+  const completed = {};
+
+  if (value.completed && typeof value.completed === "object") {
+    for (const [levelId, result] of Object.entries(value.completed)) {
+      if (knownLevelIds.has(levelId)) {
+        completed[levelId] = result;
+      }
+    }
+  }
+
+  const currentLevelId =
+    typeof value.currentLevelId === "string" && knownLevelIds.has(value.currentLevelId)
+      ? value.currentLevelId
+      : null;
+
+  return {
+    version: 2,
+    currentLevelId,
+    completed,
+  };
+}
+
+function getKnownLevelIdSet() {
+  return new Set(flattenLevels(campaign).map((level) => level.id));
+}
+
+function isKnownLevelId(levelId) {
+  return getKnownLevelIdSet().has(levelId);
+}
+
+function normalizePoint(value, fallback) {
+  if (!value || !Number.isInteger(value.x) || !Number.isInteger(value.y)) {
+    return { ...fallback };
+  }
+
+  return {
+    x: value.x,
+    y: value.y,
+  };
+}
+
+function isConfirmKey(event) {
+  return event.key === "Enter" || event.key === " " || event.key === "Spacebar";
+}
+
+function wrapIndex(index, length) {
+  if (length <= 0) return 0;
+
+  return (index + length) % length;
+}
+
+function clampIndex(index, length) {
+  if (length <= 0) return 0;
+
+  return Math.min(Math.max(index, 0), length - 1);
+}
+
+function isPointInside(point, model) {
+  return point.x >= 0 && point.y >= 0 && point.x < model.width && point.y < model.height;
+}
+
+function getLanguage() {
+  return isPlayerMode && saveStore?.language === "zh" ? "zh" : "en";
+}
+
+function t(key) {
+  const language = getLanguage();
+  return translations[language][key] ?? translations.en[key] ?? key;
+}
+
+function localizeLevelTitle(level) {
+  if (getLanguage() === "zh" && level?.titleZh) {
+    return level.titleZh;
+  }
+
+  return level?.title ?? "";
+}
+
+function localizeChapterTitle(chapter) {
+  if (getLanguage() === "zh" && chapter?.titleZh) {
+    return chapter.titleZh;
+  }
+
+  return chapter?.title ?? "";
+}
+
+function formatLevelTitle(level) {
+  if (config.showDevInfo && level.titleZh) {
+    return `${level.title} / ${level.titleZh}`;
+  }
+
+  return level.title;
+}
+
+function formatRating(rating) {
+  return rating ?? "unrated";
+}
+
+function buildBoxSlideAnimations(previousState, nextState, directionName) {
+  const animations = new Map();
+  const nextBoxesById = new Map(nextState.boxes.map((box) => [box.id, box]));
+  const direction = directionVectors[directionName];
+
+  for (const previousBox of previousState.boxes) {
+    if (previousBox.type !== "inertia") continue;
+
+    const nextBox = nextBoxesById.get(previousBox.id);
+
+    if (!nextBox) continue;
+    if (hasSameRenderedAnimationPositions(previousBox, nextBox)) continue;
+
+    const source = getInertiaAnimationSource(previousBox);
+    const portalPath = findPortalSlidePath(source, nextBox, direction);
+    const fromDx = source.x - nextBox.x;
+    const fromDy = source.y - nextBox.y;
+
+    if (fromDx === 0 && fromDy === 0) continue;
+
+    animations.set(previousBox.id, {
+      fromDx,
+      fromDy,
+      ...(portalPath
+        ? {
+            portal: true,
+            entryDx: portalPath.entry.x - nextBox.x,
+            entryDy: portalPath.entry.y - nextBox.y,
+            exitDx: portalPath.exit.x - nextBox.x,
+            exitDy: portalPath.exit.y - nextBox.y,
+          }
+        : {}),
+    });
+  }
+
+  return animations;
+}
+
+function findPortalSlidePath(source, nextBox, direction) {
+  if (!direction || nextBox.portalGroup) return null;
+
+  const finalKey = toPositionKey(nextBox.x, nextBox.y);
+  let current = { x: source.x, y: source.y };
+  const stepLimit = Math.max(1, activeLevel.width * activeLevel.height);
+
+  for (let step = 0; step < stepLimit; step += 1) {
+    const target = {
+      x: current.x + direction.x,
+      y: current.y + direction.y,
+    };
+    const targetKey = toPositionKey(target.x, target.y);
+    const portalGroup = activeLevel.portalByPosition?.get(targetKey);
+
+    if (targetKey === finalKey) return null;
+
+    if (portalGroup) {
+      const positions = activeLevel.portals.get(portalGroup) ?? [];
+      const exit = positions.find((position) => position.key !== targetKey);
+
+      return exit ? { entry: target, exit } : null;
+    }
+
+    current = target;
+  }
+
+  return null;
+}
+
+function hasSameRenderedAnimationPositions(previousBox, nextBox) {
+  const previousKeys = getRenderedAnimationPositionKeys(previousBox);
+  const nextKeys = getRenderedAnimationPositionKeys(nextBox);
+
+  return (
+    previousKeys.length === nextKeys.length &&
+    previousKeys.every((key) => nextKeys.includes(key))
+  );
+}
+
+function getRenderedAnimationPositionKeys(box) {
+  if (!box.portalGroup) return [toPositionKey(box.x, box.y)];
+
+  const positions = activeLevel?.portals?.get(box.portalGroup);
+
+  return positions
+    ? positions.map((position) => position.key)
+    : [toPositionKey(box.x, box.y)];
+}
+
+function getInertiaAnimationSource(box) {
+  if (!box.portalGroup) return box;
+
+  const positions = activeLevel?.portals?.get(box.portalGroup) ?? [];
+  const exit = positions.find((position) => position.key !== box.portalEntryKey);
+
+  return exit ?? box;
+}
+
+function formatDevChapterProgress(chapterProgress) {
+  if (!chapterProgress) return "";
+
+  return `required ${chapterProgress.required.completed}/${chapterProgress.required.total}, standard ${chapterProgress.standard.completed}/${chapterProgress.standard.total}`;
+}
+
+function getBoxLabel(box) {
+  if (box.type === "heavy") return `H${box.group}`;
+  return box.type === "inertia" ? `I${box.group}` : box.group;
+}
+
+function getGroupPalette(group) {
+  return (
+    groupPalettes[group] ?? {
+      box: "#64748b",
+      floor: "#e2e8f0",
+      ink: "#334155",
+    }
+  );
+}
+
+function applyMechanismGroupStyle(cell, group) {
+  const palette = mechanismGroupPalettes[group];
+
+  if (!palette) return;
+
+  cell.style.setProperty("--floor-mark-empty", palette.idle);
+  cell.style.setProperty("--floor-mark-occupied", palette.occupied);
+}
+
+function getSwapGroupAt(position) {
+  if (!activeLevel.swaps) return null;
+
+  for (const [group, positions] of activeLevel.swaps) {
+    if (positions.some((item) => item.key === position)) {
+      return group;
+    }
+  }
+
+  return null;
+}
+
+function getPortalGroupForRender(position) {
+  return activeLevel.portalByPosition?.get(position) ?? null;
+}
+
+function isPlayerAtCell(x, y) {
+  if (!currentState.player.portalGroup) {
+    return currentState.player.x === x && currentState.player.y === y;
+  }
+
+  return activeLevel.portals
+    .get(currentState.player.portalGroup)
+    .some((position) => position.x === x && position.y === y);
+}
+
+function openLevelMenu() {
+  elements.app.classList.add("menu-open");
+}
+
+function closeLevelMenu() {
+  elements.app.classList.remove("menu-open");
+}
+
+function isMenuOpen() {
+  return elements.app.classList.contains("menu-open");
+}
+
+function showCompleteDialog() {
+  if (!config.showCompletionDialog) return;
+  elements.completeDialog.hidden = false;
+}
+
+function hideCompleteDialog() {
+  elements.completeDialog.hidden = true;
+}
+
+function isCompleteDialogOpen() {
+  return config.showCompletionDialog && !elements.completeDialog.hidden;
+}
+
+function playFinaleAnimation() {
+  clearFinaleAnimation();
+
+  const overlay = document.createElement("div");
+  overlay.className = "finale-overlay";
+
+  const burst = document.createElement("div");
+  burst.className = "finale-burst";
+
+  const star = document.createElement("div");
+  star.className = "finale-star";
+  burst.append(star);
+
+  const colors = ["#f2c94c", "#ff6b6b", "#56ccf2", "#27ae60", "#f2994a"];
+  const sparkCount = 28;
+
+  for (let index = 0; index < sparkCount; index += 1) {
+    const spark = document.createElement("span");
+    const angle = (Math.PI * 2 * index) / sparkCount;
+    const distance = 120 + (index % 5) * 18;
+    spark.className = "finale-spark";
+    spark.style.setProperty("--spark-x", `${Math.cos(angle) * distance}px`);
+    spark.style.setProperty("--spark-y", `${Math.sin(angle) * distance}px`);
+    spark.style.setProperty("--spark-delay", `${(index % 7) * 70}ms`);
+    spark.style.setProperty("--spark-color", colors[index % colors.length]);
+    burst.append(spark);
+  }
+
+  const title = document.createElement("div");
+  title.className = "finale-title";
+  title.textContent = t("finaleComplete");
+
+  overlay.append(burst, title);
+  elements.app.append(overlay);
+
+  finaleAnimationTimer = window.setTimeout(() => {
+    overlay.remove();
+    finaleAnimationTimer = null;
+  }, 2600);
+}
+
+function clearFinaleAnimation() {
+  if (!finaleAnimationTimer) return;
+
+  window.clearTimeout(finaleAnimationTimer);
+  finaleAnimationTimer = null;
+  elements.app.querySelector(".finale-overlay")?.remove();
+}
+</script></body></html>
